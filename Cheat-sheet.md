@@ -1,6 +1,6 @@
 ### Accessing value
 <table>
-<tr><th width="250px">Expression</th><th width="800px">Description</th></tr>
+<tr><th width="250px">Expression</th><th width="450px">Description</th></tr>
 <tr><td><kbd>{{prop}}</kbd></td><td>Property</td></tr>
 <tr><td><kbd>{{obj.prop}}</kbd><br><kbd>{{obj.prop.val}}</kbd></td><td>Property of descendent object</td></tr>
 <tr><td><kbd>{{arr.0}}</kbd></td><td>Array element</td></tr>
@@ -10,7 +10,7 @@
 
 ### Special variable
 <table>
-<tr><th width="250px">Expression</th><th width="800px">Description</th></tr>
+<tr><th width="250px">Expression</th><th width="450px">Description</th></tr>
 <tr><td><kbd>{{@0}}</kbd><br><kbd>{{.}}</kbd></td><td>Current object</td></tr>
 <tr><td><kbd>{{@1}}</kbd><br><kbd>{{@2}}</kbd></td><td></td></tr>
 <tr><td><kbd>{{_}}</kbd><br><kbd>{{@root}}</kbd></td><td></td></tr>
@@ -22,7 +22,7 @@
 
 ### Flow control
 <table>
-<tr><th width="250px">Expression</th><th width="800px">Description</th></tr>
+<tr><th width="250px">Expression</th><th width="450px">Description</th></tr>
 <tr><td><kbd>{{if test1}} {{/if}}</kbd></td><td></td></tr>
 <tr><td><kbd>{{if not test1}} {{/if}}</kbd></td><td></td></tr>
 <tr><td><kbd>{{foreach arr}}  {{/foreach}}</kbd></td><td></td></tr>
@@ -33,14 +33,14 @@
 
 ### Output control
 <table>
-<tr><th width="250px">Expression</th><th width="800px">Description</th></tr>
+<tr><th width="250px">Expression</th><th width="450px">Description</th></tr>
 <tr><td><kbd>{{&html}}</kbd></td><td></td></tr>
 </table>
 
 
 ### Pipe
 <table>
-<tr><th width="250px">Expression</th><th width="800px">Description</th></tr>
+<tr><th width="250px">Expression</th><th width="450px">Description</th></tr>
 <tr><td><kbd>{{a + 1}}</kbd></td><td></td></tr>
 <tr><td><kbd>{{+ 1}}</kbd></td><td></td></tr>
 <tr><td><kbd>{{a 1 b 2 c 3}}</kbd></td><td></td></tr>
@@ -49,7 +49,7 @@
 
 ### Pipe argument
 <table>
-<tr><th width="250px">Expression</th><th width="800px">Description</th></tr>
+<tr><th width="250px">Expression</th><th width="450px">Description</th></tr>
 <tr><td><kbd>{{value + arg}}</kbd></td><td></td></tr>
 <tr><td><kbd>{{value + $arg}}</kbd></td><td></td></tr>
 <tr><td><kbd>{{value + "arg"}}</kbd></td><td></td></tr>
@@ -59,7 +59,7 @@
 
 ### Argument resolution
 <table>
-<tr><th width="250px">Expression</th><th width="800px">Description</th></tr>
+<tr><th width="250px">Expression</th><th width="450px">Description</th></tr>
 <tr><td><kbd>{{primitive + primitive}}</kbd><br><kbd>{{object + primitive}}</kbd><br><kbd>{{object + object}}</kbd></td><td></td></tr>
 <tr><td><kbd>{{primitive + object}}</kbd></td><td></td></tr>
 </table>
@@ -67,7 +67,7 @@
 
 ### Special pipe
 <table>
-<tr><th width="250px">Expression</th><th width="800px">Description</th></tr>
+<tr><th width="250px">Expression</th><th width="450px">Description</th></tr>
 <tr><td><kbd>{{arr1 &#124; arr2}}</kbd></td><td></td></tr>
 <tr><td><kbd>{{a == 1 && a == 2}}</kbd></td><td></td></tr>
 <tr><td><kbd>{{a == 1 &amp;&amp; [ a == 2 &#124;&#124; a == 3 ]}}</kbd></td><td></td></tr>
@@ -76,7 +76,7 @@
 
 ### Variables
 <table>
-<tr><th width="250px">Expression</th><th width="800px">Description</th></tr>
+<tr><th width="250px">Expression</th><th width="450px">Description</th></tr>
 <tr><td><kbd>{{let}}</kbd></td><td></td></tr>
 <tr><td><kbd>{{as}}</kbd></td><td></td></tr>
 </table>
@@ -84,7 +84,7 @@
 
 ### Comparison
 <table>
-<tr><th width="250px">Expression</th><th width="800px">Description</th></tr>
+<tr><th width="250px">Expression</th><th width="450px">Description</th></tr>
 <tr><td><kbd>{{==}}</kbd></td><td></td></tr>
 <tr><td><kbd>{{!=}}</kbd></td><td></td></tr>
 <tr><td><kbd>{{>}}</kbd></td><td></td></tr>
@@ -97,7 +97,7 @@
 
 ### Condition
 <table>
-<tr><th width="250px">Expression</th><th width="800px">Description</th></tr>
+<tr><th width="250px">Expression</th><th width="450px">Description</th></tr>
 <tr><td><kbd>{{or}}</kbd></td><td></td></tr>
 <tr><td><kbd>{{choose}}</kbd></td><td></td></tr>
 <tr><td><kbd>{{?}}</kbd></td><td></td></tr>
@@ -106,7 +106,7 @@
 
 ### String
 <table>
-<tr><th width="250px">Expression</th><th width="800px">Description</th></tr>
+<tr><th width="250px">Expression</th><th width="450px">Description</th></tr>
 <tr><td><kbd>{{concat}}</kbd></td><td></td></tr>
 <tr><td><kbd>{{replace}}</kbd></td><td></td></tr>
 <tr><td><kbd>{{substr}}</kbd></td><td></td></tr>
@@ -121,7 +121,7 @@
 
 ### Math
 <table>
-<tr><th width="250px">Expression</th><th width="800px">Description</th></tr>
+<tr><th width="250px">Expression</th><th width="450px">Description</th></tr>
 <tr><td><kbd>{{max}}</kbd><br><kbd>{{min}}</kbd></td><td></td></tr>
 <tr><td><kbd>{{round}}</kbd><br><kbd>{{floor}}</kbd><br><kbd>{{ceil}}</kbd></td><td></td></tr>
 <tr><td><kbd>{{plus(+)}}</kbd><br><kbd>{{minus(-)}}</kbd><br><kbd>{{multiply(*)}}</kbd><br><kbd>{{divide(/)}}</kbd><br><kbd>{{mod(%)}}</kbd></td><td></td></tr>
@@ -130,7 +130,7 @@
 
 ### Iterable
 <table>
-<tr><th width="250px">Expression</th><th width="800px">Description</th></tr>
+<tr><th width="250px">Expression</th><th width="450px">Description</th></tr>
 <tr><td><kbd>{{join}}</kbd></td><td></td></tr>
 <tr><td><kbd>{{keys}}</kbd></td><td></td></tr>
 <tr><td><kbd>{{map}}</kbd></td><td></td></tr>
@@ -145,7 +145,7 @@
 
 ### Formatting
 <table>
-<tr><th width="250px">Expression</th><th width="800px">Description</th></tr>
+<tr><th width="250px">Expression</th><th width="450px">Description</th></tr>
 <tr><td><kbd>{{:printf}}</kbd></td><td></td></tr>
 <tr><td><kbd>{{:query}}</kbd></td><td></td></tr>
 <tr><td><kbd>{{:date}}</kbd></td><td></td></tr>
