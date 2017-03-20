@@ -12,6 +12,8 @@ In this version, notation of constant value is introduced with double quotes.
 {{one + "one"}} <kbd>&#x279c;</kbd> 1one
 </pre>
 
+See more at [Pipe](Pipe).
+
 ## Pipe and constant as input
 
 In previous version the first argument in a pipe (or the input) must be an object path,
@@ -27,6 +29,18 @@ Thus the following are now valid:
 {{[ 1 + 1 ] even}} <kbd>&#x279c;</kbd> true
 {{foreach "foo" | "bar"}}{{.}}{{/foreach}} <kbd>&#x279c;</kbd> foobar
 </pre>
+
+See more at [Pipe](Pipe).
+
+## Reset input after special pipe function
+
+Pipe after special pipe function `|`, `&&`, `||` and `[` are now reset.
+
+This means that the next argument from the pipe will be evaluated as if
+they were that very first argument from the pipe,
+i.e. object path with fallback as pipe function.
+
+See more at [Pipe](Pipe).
 
 ## Name visibility
 
@@ -46,6 +60,8 @@ In short for most obvious benefits you can get values of object outside iteratio
 {{/foreach}}
 </pre>
 
+See more at [Scope and name visibility](Scope-and-name-visibility).
+
 ## Scope
 
 Values outside iteration or function argument are also visible now through
@@ -63,4 +79,6 @@ can be simplified to:
 <pre>
 {{a any [ == @1 ]}}
 </pre>
+
+See more at [Scope and name visibility](Scope-and-name-visibility).
 
