@@ -12,7 +12,7 @@
    - [Cheat sheet](Cheat-sheet)
    - [Changes from 1.0](Changes-from-1.0)
 
-1. **[Pipe reference](Pipe-reference)**
+1. **[Function reference](Function-reference)**
    - [Control functions](Control-functions)
    - [Variable functions](Variable-functions)
    - [Comparison functions](Comparison-functions)
