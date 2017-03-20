@@ -1,4 +1,7 @@
-### Value access
+This cheat sheet contains reference to the latest waterpipe 2.0 syntax.
+Some of the features are not available in 1.x versions.
+
+### Object path
 <table>
 <tr><td width="250px"><code>{{prop}}</code></td><td width="450px">Property or global variable</td></tr>
 <tr><td width="250px"><code>{{obj.prop}}</code></td><td width="450px">Property of descendent object</td></tr>
@@ -19,20 +22,19 @@
 
 > **Note:** Shorthand `.`, `_`, `#` and `##` must be in evaluated mode (`$.`, `$_`, `&#` and `&##`) when placing for argument.
 
-### Flow control
+### Statement
 <table>
-<tr><td width="250px"><code>{{if exp}}{{/if}}</code></td><td width="450px"></td></tr>
-<tr><td width="250px"><code>{{if not exp}}{{/if}}</code></td><td width="450px"></td></tr>
-<tr><td width="250px"><code>{{foreach arr}}{{/foreach}}</code></td><td width="450px">Iterating object or array</td></tr>
-<tr><td width="250px"><code>{{foreach}}{{/foreach}}</code></td><td width="450px">Iterating current object or array</td></tr>
+<tr><td width="250px"><code>{{if  <kbd>exp</kbd> }}{{/if}}</code><br><code>{{if not  <kbd>exp</kbd> }}{{/if}}</code></td><td width="450px">Logic branching<br>Support <code>{{elseif}}</code> <code>{{elseif not}}</code> and <code>{{else}}</code></td></tr>
+<tr><td width="250px"><code>{{foreach  <kbd>exp</kbd> }}{{/foreach}}</code></td><td width="450px">Iterate over an object or array</td></tr>
+<tr><td width="250px"><code>{{foreach}}{{/foreach}}</code></td><td width="450px">Iterate over the current object or array</td></tr>
+<tr><td width="250px"><code>{{!comment}}</code></td><td width="450px">Comment</td></tr>
 </table>
 
 
 ### Output
 <table>
-<tr><td width="250px"><code>{{&amp;html}}</code></td><td width="450px">Turn off HTML character escaping<br><code>{{html}}</code><kbd>⇒</kbd><code>&amp;lt;p&amp;gt;&amp;lt;/p&amp;gt;</code><br><code>{{&html}}</code><kbd>⇒</kbd><code>&lt;p&gt;&lt;/p&gt;</code></td></tr>
-<tr><td width="250px"><code>{{objOrArray}}</code></td><td width="450px">Object is output as JSON<br><code>{{&obj}}</code><kbd>⇒</kbd><code>{"prop":true,"arr":[1,2,3]}</code></td></tr>
-<tr><td width="250px"><code>{{!comment}}</code></td><td width="450px">Comment</td></tr>
+<tr><td width="250px"><code>{{&amp;html}}</code></td><td width="450px">Turn off HTML character escaping<br><code>{{html}}</code> <kbd>&#x279c;</kbd> <code>&amp;lt;p&amp;gt;&amp;lt;/p&amp;gt;</code><br><code>{{&html}}</code> <kbd>&#x279c;</kbd> <code>&lt;p&gt;&lt;/p&gt;</code></td></tr>
+<tr><td width="250px"><code>{{objOrArray}}</code></td><td width="450px">Object is output as JSON<br><code>{{&obj}}</code> <kbd>&#x279c;</kbd> <code>{"prop":true,"arr":[1,2,3]}</code></td></tr>
 </table>
 
 
@@ -40,98 +42,197 @@
 <table>
 <tr><td width="250px"><code>{{value + 1}}</code></td><td width="450px">Call <code>+</code> with argument <code>1</code> on input <code>value</code></td></tr>
 <tr><td width="250px"><code>{{+ 1}}</code></td><td width="450px">Call pipe on current object or value in case has no name collision</td></tr>
-<tr><td width="250px"><code>{{value + 1 / 2}}</code></td><td width="450px">Chaining pipes (left-to-right evaluation)</td></tr>
-<tr><td width="250px"><code>{{value + [ 1 / 2 ]}}</code></td><td width="450px">Pipe as argument</td></tr>
-<tr><td width="250px"><code>{{arr map [ prop ]}}</code></td><td width="450px">Call pipe with function argument</td></tr>
-<tr><td width="250px"><code>{{[ arr where even ] length}}</code></td><td width="450px">Pipe as input</td></tr>
+<tr><td width="250px"><code>{{str substr 0 1 upper}}</code></td><td width="450px">Chaining pipe functions (left-to-right evaluation)</td></tr>
 </table>
 
+### Input resolution
+<table>
+<tr><td width="250px"><code>{{[ value + 1 ] / 2}}</code></td><td width="450px">Pipe as input</td></tr>
+<tr><td width="250px"><code>{{"constant" length}}</code></td><td width="450px">Constant as input</td></tr>
+</table>
 
 ### Argument resolution
 <table>
-<tr><td width="250px"><code>{{value + 1}}</code><br><code>{{value == true}}</code><br><code>{{value == undefined}}</code><br><code>{{value == null}}</code></td><td width="450px">Numerals, booleans, `undefined` and `null` are always as is</td></tr>
-<tr><td width="250px"><code>{{value + arg}}</code></td><td width="450px">Auto mode: if failed to evaluate `arg` treat as string</td></tr>
-<tr><td width="250px"><code>{{value + $arg}}</code><br><code>{{value + $1}}</code></td><td width="450px">Forced evaluation on expression `arg`</td></tr>
-<tr><td width="250px"><code>{{value + "arg"}}</code></td><td width="450px">Forced constant value</td></tr>
-<tr><td width="250px"><code>{{value + value}}</code><br><code>{{object + value}}</code><br><code>{{object + object}}</code></td><td width="450px">`value` and `object` evaluated in auto mode</td></tr>
-<tr><td width="250px"><code>{{value + object}}</code></td><td width="450px">`object` treated as string in auto mode</td></tr>
+<tr><td width="250px"><code>{{+ [ 1 / 2 ]}}</code></td><td width="450px">Pipe as argument</td></tr>
+<tr><td width="250px"><code>{{map [ prop ]}}</code></td><td width="450px">Pipe as function argument</td></tr>
+<tr><td width="250px"><code>{{+ 1}}</code><br><code>{{== true}}</code></td><td width="450px">Numbers, booleans, <code>undefined</code> and <code>null</code> are always as is</td></tr>
+<tr><td width="250px"><code>{{+ arg}}</code></td><td width="450px">Auto mode<br> <kbd>=</kbd> <code>{{+ $arg}}</code> if <code>arg</code> exists<br> <kbd>=</kbd> <code>{{+ "arg"}}</code> if <code>arg</code> does not exist</td></tr>
+<tr><td width="250px"><code>{{+ $arg}}</code><br><code>{{+ $1}}</code></td><td width="450px">Forced evaluation</td></tr>
+<tr><td width="250px"><code>{{+ "arg"}}</code></td><td width="450px">Forced constant value</td></tr>
+<tr><td width="250px"><code>{{value1 + value2}}</code><br><code>{{object1 + value2}}</code><br><code>{{object1 + object2}}</code></td><td width="450px">Permitted evaluation in auto mode</td></tr>
+<tr><td width="250px"><code>{{value1 + object2}}</code></td><td width="450px">Fallback to forced constant value<br> <kbd>=</kbd> <code>{{value1 + "object2"}}</code></td></tr>
 </table>
 
 
-### Special pipe
+### Special functions
 <table>
 <tr><td width="250px"><code>{{arr1 | arr2}}</code></td><td width="450px">Concatenates arrays or values into new array</td></tr>
 <tr><td width="250px"><code>{{e1 &amp;&amp; e2}}</code><br><code>{{e1 || e2}}</code><br><code>{{e1 &amp;&amp; [ e2 || e3 ]}}</code></td><td width="450px">Boolean logic</td></tr>
-</table>
-
-
-### Variables
-<table>
 <tr><td width="250px"><code>{{let name value}}</code></td><td width="450px">Save <code>value</code> to global variable named <code>name</code></td></tr>
 <tr><td width="250px"><code>{{value as name}}</code></td><td width="450px">Save <code>value</code> to global variable named <code>name</code> and output the value</td></tr>
 </table>
 
 
-### Comparison
+### Built-in functions
+
 <table>
-<tr><td width="250px"><code>{{a == b}}</code></td><td width="450px"></td></tr>
-<tr><td width="250px"><code>{{a != b}}</code></td><td width="450px"></td></tr>
-<tr><td width="250px"><code>{{a > b}}</code></td><td width="450px"></td></tr>
-<tr><td width="250px"><code>{{a &lt; b}}</code></td><td width="450px"></td></tr>
-<tr><td width="250px"><code>{{a >= b}}</code></td><td width="450px"></td></tr>
-<tr><td width="250px"><code>{{a &lt;= b}}</code></td><td width="450px"></td></tr>
-<tr><td width="250px"><code>{{a between 0 100}}</code></td><td width="450px"></td></tr>
-</table>
-
-
-### Condition
-<table>
-<tr><td width="250px"><code>{{a or b}}</code></td><td width="450px"></td></tr>
-<tr><td width="250px"><code>{{a choose yes no}}</code></td><td width="450px"></td></tr>
-<tr><td width="250px"><code>{{? a yes no}}</code></td><td width="450px"></td></tr>
-</table>
-
-
-### String
-<table>
-<tr><td width="250px"><code>{{a concat b}}</code></td><td width="450px"></td></tr>
-<tr><td width="250px"><code>{{replace}}</code></td><td width="450px"></td></tr>
-<tr><td width="250px"><code>{{a substr 0 2}}</code></td><td width="450px"></td></tr>
-<tr><td width="250px"><code>{{trim}}</code><br><code>{{trimstart}}</code><br><code>{{trimend}}</code></td><td width="450px"></td></tr>
-<tr><td width="250px"><code>{{padstart}}</code><br><code>{{padend}}</code><br><code>{{removestart}}</code><br><code>{{removeend}}</code></td><td width="450px"></td></tr>
-<tr><td width="250px"><code>{{cutbefore}}</code><br><code>{{cutbeforelast}}</code><br><code>{{cutafter}}</code><br><code>{{cutafterlast}}</code></td><td width="450px"></td></tr>
-<tr><td width="250px"><code>{{split}}</code></td><td width="450px"></td></tr>
-<tr><td width="250px"><code>{{repeat}}</code></td><td width="450px"></td></tr>
-<tr><td width="250px"><code>{{upper}}</code><br><code>{{lower}}</code><br><code>{{ucfirst}}</code></td><td width="450px"></td></tr>
-</table>
-
-
-### Math
-<table>
-<tr><td width="250px"><code>{{max}}</code><br><code>{{min}}</code></td><td width="450px"></td></tr>
-<tr><td width="250px"><code>{{round}}</code><br><code>{{floor}}</code><br><code>{{ceil}}</code></td><td width="450px"></td></tr>
-<tr><td width="250px"><code>{{plus(+)}}</code><br><code>{{minus(-)}}</code><br><code>{{multiply(*)}}</code><br><code>{{divide(/)}}</code><br><code>{{mod(%)}}</code></td><td width="450px"></td></tr>
-</table>
-
-
-### Iterable
-<table>
-<tr><td width="250px"><code>{{join}}</code></td><td width="450px"></td></tr>
-<tr><td width="250px"><code>{{keys}}</code></td><td width="450px"></td></tr>
-<tr><td width="250px"><code>{{map}}</code></td><td width="450px"></td></tr>
-<tr><td width="250px"><code>{{sort, sortby}}</code></td><td width="450px"></td></tr>
-<tr><td width="250px"><code>{{reverse}}</code></td><td width="450px"></td></tr>
-<tr><td width="250px"><code>{{where}}</code><br><code>{{first}}</code><br><code>{{any}}</code><br><code>{{all}}</code></td><td width="450px"></td></tr>
-<tr><td width="250px"><code>{{sum}}</code></td><td width="450px"></td></tr>
-<tr><td width="250px"><code>{{slice}}</code></td><td width="450px"></td></tr>
-<tr><td width="250px"><code>{{unique}}</code></td><td width="450px"></td></tr>
-</table>
-
-
-### Formatting
-<table>
-<tr><td width="250px"><code>{{:printf}}</code></td><td width="450px"></td></tr>
-<tr><td width="250px"><code>{{:query}}</code></td><td width="450px"></td></tr>
-<tr><td width="250px"><code>{{:date}}</code></td><td width="450px"></td></tr>
+<tr>
+	<td width="150px" valign="top"><b>Comparison</b></td>
+	<td width="100px">
+		<code>==</code> <code>equals</code><br>
+		<code>!=</code> <code>notequals</code><br>
+		<code>></code> <code>less</code><br>
+		<code>&lt;</code> <code>orless</code><br>
+		<code>>=</code> <code>more</code><br>
+		<code>&lt;</code> <code>ormore</code><br>
+		<code>between</code><br>
+		<code>contains</code><br>
+		<code>like</code>
+	</td>
+	<td width="450px">
+		<code>{{a == b}}</code> <kbd>&#x279c;</kbd> <code>true</code><br>
+		<code>{{a != b}}</code> <kbd>&#x279c;</kbd> <code>true</code><br>
+		<code>{{a > b}}</code> <kbd>&#x279c;</kbd> <code>true</code><br>
+		<code>{{a &lt; b}}</code> <kbd>&#x279c;</kbd> <code>true</code><br>
+		<code>{{a >= b}}</code> <kbd>&#x279c;</kbd> <code>true</code><br>
+		<code>{{a &lt;= b}}</code> <kbd>&#x279c;</kbd> <code>true</code><br>
+		<code>{{a between 0 100}}</code> <kbd>&#x279c;</kbd> <code>true</code><br>
+		<code>{{"foobar" contains foo}}</code> <kbd>&#x279c;</kbd> <code>true</code><br>
+		<code>{{"foobar" like /^foo/}}</code> <kbd>&#x279c;</kbd> <code>true</code>
+	</td>
+</tr>
+<tr>
+	<td width="150px" valign="top"><b>Condition</b></td>
+	<td width="100px">
+		<code>or</code><br>
+		<code>choose</code><br>
+		<code>?</code> <code>test</code>
+	</td>
+	<td width="450px">
+		<code>{{a or b}}</code><br>
+		<code>{{a choose yes no}}</code><br>
+		<code>{{? a yes no}}</code>
+	</td>
+</tr>
+<tr>
+	<td width="150px" valign="top"><b>String</b></td>
+	<td width="100px">
+		<code>concat</code><br>
+		<code>replace</code><br>	
+		<code>substr</code><br>
+		<code>trim</code><br>
+		<code>trimstart</code><br>	
+		<code>trimend</code><br>	
+		<code>padstart</code><br>	
+		<code>padend</code><br>	
+		<code>removestart</code><br>	
+		<code>removeend</code><br>	
+		<code>cutbefore</code><br>	
+		<code>cutbeforelast</code><br>	
+		<code>cutafter</code><br>	
+		<code>cutafterlast</code><br>	
+		<code>split</code><br>	
+		<code>repeat</code><br>	
+		<code>upper</code><br>	
+		<code>lower</code><br>	
+		<code>ucfirst</code>	
+	</td>
+	<td width="450px">
+		<code>{{"foo" concat "bar"}}</code> <kbd>&#x279c;</kbd> <code>foobar</code><br>
+		<code>{{"foo" replace "foo" "bar"}}</code> <kbd>&#x279c;</kbd> <code>bar</code><br>
+		<code>{{"foo" substr 0 2}}</code> <kbd>&#x279c;</kbd> <code>fo</code><br>
+		<code>{{" foo " trim}}</code> <kbd>&#x279c;</kbd> <code>foo</code><br>
+		<code>{{" foo " trimstart}}</code> <kbd>&#x279c;</kbd> <code>foo </code><br>
+		<code>{{" foo " trimend}}</code> <kbd>&#x279c;</kbd> <code> foo</code><br>
+		<code>{{"foo" padstart /}}</code> <kbd>&#x279c;</kbd> <code>/foo</code><br>
+		<code>{{"foo" padend /}}</code> <kbd>&#x279c;</kbd> <code>foo/</code><br>
+		<code>{{"/foo/" removestart}}</code> <kbd>&#x279c;</kbd> <code>foo/</code><br>
+		<code>{{"/foo/" removeend}}</code> <kbd>&#x279c;</kbd> <code>/foo</code><br>
+		<code>{{"a.b.c" cutbefore .}}</code> <kbd>&#x279c;</kbd> <code>a</code><br>
+		<code>{{"a.b.c" cutbeforelast .}}</code> <kbd>&#x279c;</kbd> <code>a.b</code><br>
+		<code>{{"a.b.c" cutafter .}}</code> <kbd>&#x279c;</kbd> <code>b.c</code><br>
+		<code>{{"a.b.c" cutafterlast .}}</code> <kbd>&#x279c;</kbd> <code>c</code><br>
+		<code>{{&amp;"a.b.c" split .}}</code> <kbd>&#x279c;</kbd> <code>["a","b","c"]</code><br>
+		<code>{{"foo" repeat 2}}</code> <kbd>&#x279c;</kbd> <code>foofoo</code><br>
+		<code>{{"foo" upper}}</code> <kbd>&#x279c;</kbd> <code>FOO</code><br>
+		<code>{{"FOO" lower}}</code> <kbd>&#x279c;</kbd> <code>foo</code><br>
+		<code>{{"foo" ucfirst}}</code> <kbd>&#x279c;</kbd> <code>Foo</code>
+	</td>
+</tr>
+<tr>
+	<td width="150px" valign="top"><b>Maths</b></td>
+	<td width="100px">
+		<code>max</code><br>
+		<code>min</code><br>
+		<code>round</code><br>
+		<code>floor</code><br>
+		<code>ceil</code><br>
+		<code>+</code> <code>plus</code><br>
+		<code>-</code> <code>minus</code><br>
+		<code>*</code> <code>multiply</code><br>
+		<code>/</code> <code>divide</code><br>
+		<code>%</code> <code>mod</code><br>
+		<code>^</code> <code>pow</code>
+	</td>
+	<td width="450px">
+		<code>{{"10" max 1}}</code> <kbd>&#x279c;</kbd> <code>1</code><br>
+		<code>{{"10" min 100}}</code> <kbd>&#x279c;</kbd> <code>100</code><br>
+		<code>{{"3.14" round}}</code> <kbd>&#x279c;</kbd> <code>3</code><br>
+		<code>{{"3.14" floor}}</code> <kbd>&#x279c;</kbd> <code>3</code><br>
+		<code>{{"3.14" ceil}}</code> <kbd>&#x279c;</kbd> <code>4</code><br>
+		<code>{{"10" + 2}}</code> <kbd>&#x279c;</kbd> <code>12</code><br>
+		<code>{{"10" - 2}}</code> <kbd>&#x279c;</kbd> <code>8</code><br>
+		<code>{{"10" * 2}}</code> <kbd>&#x279c;</kbd> <code>20</code><br>
+		<code>{{"10" / 2}}</code> <kbd>&#x279c;</kbd> <code>5</code><br>
+		<code>{{"10" % 2}}</code> <kbd>&#x279c;</kbd> <code>0</code><br>
+		<code>{{"10" ^ 2}}</code> <kbd>&#x279c;</kbd> <code>100</code>
+	</td>
+</tr>
+<tr>
+	<td width="150px" valign="top"><b>Iterable</b></td>
+	<td width="100px">
+		<code>join</code><br>
+		<code>keys</code><br>
+		<code>map <kbd>fn</kbd></code><br>
+		<code>reverse</code><br>
+		<code>where <kbd>fn</kbd></code><br>
+		<code>first <kbd>fn</kbd></code><br>
+		<code>any <kbd>fn</kbd></code><br>
+		<code>all <kbd>fn</kbd></code><br>
+		<code>sum</code><br>
+		<code>slice</code><br>
+		<code>unique</code><br>
+		<code>sort</code><br>
+		<code>sortby <kbd>fn</kbd></code>
+	</td>
+	<td width="450px">
+		<code>{{fib join ,}}</code> <kbd>&#x279c;</kbd> <code>1,1,2,3,5,8</code><br>
+		<code>{{fib keys}}</code> <kbd>&#x279c;</kbd> <code>[0,1,2,3,4,5]</code><br>
+		<code>{{fib map [ % 2 ]}}</code> <kbd>&#x279c;</kbd> <code>[0,0,1,0,0,1]</code><br>
+		<code>{{fib reverse}}</code> <kbd>&#x279c;</kbd> <code>[8,5,3,2,1,1]</code><br>
+		<code>{{fib where [ even ]}}</code> <kbd>&#x279c;</kbd> <code>[2,8]</code><br>
+		<code>{{fib first [ even ]}}</code> <kbd>&#x279c;</kbd> <code>2</code><br>
+		<code>{{fib any [ even ]}}</code> <kbd>&#x279c;</kbd> <code>true</code><br>
+		<code>{{fib all [ even ]}}</code> <kbd>&#x279c;</kbd> <code>false</code><br>
+		<code>{{fib sum}}</code> <kbd>&#x279c;</kbd> <code>20</code><br>
+		<code>{{fib slice 0 2}}</code> <kbd>&#x279c;</kbd> <code>[1,1]</code><br>
+		<code>{{fib unique}}</code> <kbd>&#x279c;</kbd> <code>[1,2,3,5,8]</code><br>
+		<code>{{sort}}</code> <kbd>&#x279c;</kbd> <code>[1,1,2,3,5,8]</code><br>
+		<code>{{sortby [ % 2 ]}}</code> <kbd>&#x279c;</kbd> <code>[2,8,1,1,3,5]</code>
+	</td>
+</tr>
+<tr>
+	<td width="150px" valign="top"><b>Formatting</b></td>
+	<td width="100px">
+		<code>:printf</code><br>
+		<code>:query</code><br>
+		<code>:date</code>
+	</td>
+	<td width="450px">
+		<code>{{"3.14" :printf %d}}</code> <kbd>&#x279c;</kbd> <code>3</code><br>
+		<code>{{&amp;:query}}</code> <kbd>&#x279c;</kbd> <code>p1=value1&amp;p2=value2</code><br>
+		<code>{{"0" :date yyyy-MM-dd}}</code> <kbd>&#x279c;</kbd> <code>1970-01-01</code>
+	</td>
+</tr>
 </table>
 
