@@ -1,6 +1,6 @@
-### Accessing value
+### Value access
 <table>
-<tr><td width="250px"><code>{{prop}}</code></td><td width="450px">Property</td></tr>
+<tr><td width="250px"><code>{{prop}}</code></td><td width="450px">Property or global variable</td></tr>
 <tr><td width="250px"><code>{{obj.prop}}</code></td><td width="450px">Property of descendent object</td></tr>
 <tr><td width="250px"><code>{{arr.0}}</code></td><td width="450px">Array element</td></tr>
 <tr><td width="250px"><code>{{obj.$(name)}}</code></td><td width="450px">Evaluated property name</td></tr>
@@ -9,12 +9,12 @@
 
 ### Special variable
 <table>
-<tr><td width="250px"><code>{{@0}}</code> <code>{{.}}</code></td><td width="450px">Current object</td></tr>
+<tr><td width="250px"><code>{{@0}}</code><br><code>{{.}}</code></td><td width="450px">Current object or value</td></tr>
 <tr><td width="250px"><code>{{@1}}</code> <code>{{@2}}</code>...</td><td width="450px">Object or value in outer scope</td></tr>
-<tr><td width="250px"><code>{{@root}}</code> <code>{{_}}</code></td><td width="450px">Data passed to waterpipe</td></tr>
-<tr><td width="250px"><code>{{#key}}</code> <code>{{#}}</code></td><td width="450px">Key within `{{foreach}}`</td></tr>
-<tr><td width="250px"><code>{{#index}}</code> <code>{{##}}</code></td><td width="450px">Zero-based index within `{{foreach}}`</td></tr>
-<tr><td width="250px"><code>{{#count}}</code></td><td width="450px">Total count of iterated value by `{{foreach}}`</td></tr>
+<tr><td width="250px"><code>{{@root}}</code><br><code>{{_}}</code></td><td width="450px">Object or value passed to waterpipe</td></tr>
+<tr><td width="250px"><code>{{#key}}</code><br><code>{{#}}</code></td><td width="450px">Key of current iteration in <code>{{foreach}}</code></td></tr>
+<tr><td width="250px"><code>{{#index}}</code><br><code>{{##}}</code></td><td width="450px">Zero-based index of current iteration in <code>{{foreach}}</code></td></tr>
+<tr><td width="250px"><code>{{#count}}</code></td><td width="450px">Total iteration count in <code>{{foreach}}</code></td></tr>
 </table>
 
 
@@ -30,17 +30,18 @@
 
 ### Output
 <table>
-<tr><td width="250px"><code>{{undefined}}</code></td><td width="450px">Undefined or `null` is output as empty string</td></tr>
-<tr><td width="250px"><code>{{objOrArray}}</code></td><td width="450px">Object is output as JSON</td></tr>
-<tr><td width="250px"><code>{{&html}}</code></td><td width="450px">Turn off HTML character escaping</td></tr>
+<tr><td width="250px"><code>{{undefined}}</code><kbd>⇒</kbd><code></code></td><td width="450px">Undefined or `null` is output as empty string</td></tr>
+<tr><td width="250px"><code>{{objOrArray}}</code><kbd>⇒</kbd><code>[1,2,3]</code></td><td width="450px">Object is output as JSON</td></tr>
+<tr><td width="250px"><code>{{html}}</code><kbd>⇒</kbd><code>&amp;lt;p&amp;gt;&amp;lt;/p&amp;gt;</code><br><code>{{&html}}</code><kbd>⇒</kbd><code>&lt;p&gt;&lt;/p&gt;</code></td><td width="450px">Turn off HTML character escaping</td></tr>
 </table>
 
 
 ### Pipe
 <table>
-<tr><td width="250px"><code>{{value add 1}}</code></td><td width="450px">Calling `add` with `1` on `value`</td></tr>
-<tr><td width="250px"><code>{{add 1}}</code></td><td width="450px">Calling `add` with `1` on current object if there is no property or variable called `add` </td></tr>
-<tr><td width="250px"><code>{{value add 1 add 2}}</code></td><td width="450px">Calling multiple pipes</td></tr>
+<tr><td width="250px"><code>{{value + 1}}</code></td><td width="450px">Calling <code>+</code> with argument <code>1</code> on input <code>value</code></td></tr>
+<tr><td width="250px"><code>{{add 1}}</code></td><td width="450px">Calling <code>+</code> with argument <code>1</code> on current object or value</td></tr>
+<tr><td width="250px"><code>{{value + 1 / 2}}</code></td><td width="450px">Calling multiple pipes</td></tr>
+<tr><td width="250px"><code>{{value + [ 1 / 2 ]}}</code></td><td width="450px">Calling multiple pipes</td></tr>
 </table>
 
 
@@ -57,44 +58,43 @@
 
 ### Special pipe
 <table>
-<tr><td width="250px"><code>{{arr1 | arr2}}</code></td><td width="450px">Array concatenation or values concatenated as array</td></tr>
-<tr><td width="250px"><code>{{e1 &amp;&amp; e2}}</code></td><td width="450px">Boolean logic</td></tr>
-<tr><td width="250px"><code>{{e1 &amp;&amp; [ e2 || e3 ]}}</code></td><td width="450px">Boolean logic</td></tr>
+<tr><td width="250px"><code>{{arr1 | arr2}}</code></td><td width="450px">Concatenates arrays or values into new array</td></tr>
+<tr><td width="250px"><code>{{e1 &amp;&amp; e2}}</code><br><code>{{e1 || e2}}</code><br><code>{{e1 &amp;&amp; [ e2 || e3 ]}}</code></td><td width="450px">Boolean logic</td></tr>
 </table>
 
 
 ### Variables
 <table>
-<tr><td width="250px"><code>{{let name value}}</code></td><td width="450px"></td></tr>
-<tr><td width="250px"><code>{{value as name}}</code></td><td width="450px"></td></tr>
+<tr><td width="250px"><code>{{let name value}}</code></td><td width="450px">Save <code>value</code> to global variable named <code>name</code></td></tr>
+<tr><td width="250px"><code>{{value as name}}</code></td><td width="450px">Save <code>value</code> to global variable named <code>name</code> and output the value</td></tr>
 </table>
 
 
 ### Comparison
 <table>
-<tr><td width="250px"><code>{{==}}</code></td><td width="450px"></td></tr>
-<tr><td width="250px"><code>{{!=}}</code></td><td width="450px"></td></tr>
-<tr><td width="250px"><code>{{>}}</code></td><td width="450px"></td></tr>
-<tr><td width="250px"><code>{{&lt;}}</code></td><td width="450px"></td></tr>
-<tr><td width="250px"><code>{{>=}}</code></td><td width="450px"></td></tr>
-<tr><td width="250px"><code>{{&lt;=}}</code></td><td width="450px"></td></tr>
-<tr><td width="250px"><code>{{between}}</code></td><td width="450px"></td></tr>
+<tr><td width="250px"><code>{{a == b}}</code></td><td width="450px"></td></tr>
+<tr><td width="250px"><code>{{a != b}}</code></td><td width="450px"></td></tr>
+<tr><td width="250px"><code>{{a > b}}</code></td><td width="450px"></td></tr>
+<tr><td width="250px"><code>{{a &lt; b}}</code></td><td width="450px"></td></tr>
+<tr><td width="250px"><code>{{a >= b}}</code></td><td width="450px"></td></tr>
+<tr><td width="250px"><code>{{a &lt;= b}}</code></td><td width="450px"></td></tr>
+<tr><td width="250px"><code>{{a between 0 100}}</code></td><td width="450px"></td></tr>
 </table>
 
 
 ### Condition
 <table>
-<tr><td width="250px"><code>{{or}}</code></td><td width="450px"></td></tr>
-<tr><td width="250px"><code>{{choose}}</code></td><td width="450px"></td></tr>
-<tr><td width="250px"><code>{{?}}</code></td><td width="450px"></td></tr>
+<tr><td width="250px"><code>{{a or b}}</code></td><td width="450px"></td></tr>
+<tr><td width="250px"><code>{{a choose yes no}}</code></td><td width="450px"></td></tr>
+<tr><td width="250px"><code>{{? a yes no}}</code></td><td width="450px"></td></tr>
 </table>
 
 
 ### String
 <table>
-<tr><td width="250px"><code>{{concat}}</code></td><td width="450px"></td></tr>
+<tr><td width="250px"><code>{{a concat b}}</code></td><td width="450px"></td></tr>
 <tr><td width="250px"><code>{{replace}}</code></td><td width="450px"></td></tr>
-<tr><td width="250px"><code>{{substr}}</code></td><td width="450px"></td></tr>
+<tr><td width="250px"><code>{{a substr 0 2}}</code></td><td width="450px"></td></tr>
 <tr><td width="250px"><code>{{trim}}</code><br><code>{{trimstart}}</code><br><code>{{trimend}}</code></td><td width="450px"></td></tr>
 <tr><td width="250px"><code>{{padstart}}</code><br><code>{{padend}}</code><br><code>{{removestart}}</code><br><code>{{removeend}}</code></td><td width="450px"></td></tr>
 <tr><td width="250px"><code>{{cutbefore}}</code><br><code>{{cutbeforelast}}</code><br><code>{{cutafter}}</code><br><code>{{cutafterlast}}</code></td><td width="450px"></td></tr>
