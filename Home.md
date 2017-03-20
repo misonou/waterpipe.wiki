@@ -7,14 +7,16 @@ For quick reference for writing template you may refer to the [cheat sheet](Chea
 1. **[Template reference](Template-reference)**
    - [Object path](Object-path)
    - [Global variables](Global-variables)
+   - [Scope and precedence](Scope-and-precedence)
    - [Pipe](Pipe)
    - [Flow control](Flow-control)
    - [Output control](Output-control)
    - [Template inclusion](Template-inclusion)
    - [Comment](Comment)
    - [Cheat sheet](Cheat-sheet)
+   - [Changes from 1.0](Changes-from-1.0)
 
-1. **[Pipe reference](Pipe-reference)**
+1. **[Function reference](Function-reference)**
    - [Control functions](Control-functions)
    - [Variable functions](Variable-functions)
    - [Comparison functions](Comparison-functions)
