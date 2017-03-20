@@ -17,6 +17,7 @@
 <tr><td width="250px"><code>{{#count}}</code></td><td width="450px">Total iteration count in <code>{{foreach}}</code></td></tr>
 </table>
 
+> **Note:** Shorthand `.`, `_`, `#` and `##` must be in evaluated mode (`$.`, `$_`, `&#` and `&##`) when placing for argument.
 
 ### Flow control
 <table>
@@ -24,24 +25,25 @@
 <tr><td width="250px"><code>{{if not exp}}{{/if}}</code></td><td width="450px"></td></tr>
 <tr><td width="250px"><code>{{foreach arr}}{{/foreach}}</code></td><td width="450px">Iterating object or array</td></tr>
 <tr><td width="250px"><code>{{foreach}}{{/foreach}}</code></td><td width="450px">Iterating current object or array</td></tr>
-<tr><td width="250px"><code>{{!comment}}</code></td><td width="450px">Comment</td></tr>
 </table>
 
 
 ### Output
 <table>
-<tr><td width="250px"><code>{{undefined}}</code><kbd>⇒</kbd><code></code></td><td width="450px">Undefined or `null` is output as empty string</td></tr>
-<tr><td width="250px"><code>{{objOrArray}}</code><kbd>⇒</kbd><code>[1,2,3]</code></td><td width="450px">Object is output as JSON</td></tr>
-<tr><td width="250px"><code>{{html}}</code><kbd>⇒</kbd><code>&amp;lt;p&amp;gt;&amp;lt;/p&amp;gt;</code><br><code>{{&html}}</code><kbd>⇒</kbd><code>&lt;p&gt;&lt;/p&gt;</code></td><td width="450px">Turn off HTML character escaping</td></tr>
+<tr><td width="250px"><code>{{&amp;html}}</code></td><td width="450px">Turn off HTML character escaping<br><code>{{html}}</code><kbd>⇒</kbd><code>&amp;lt;p&amp;gt;&amp;lt;/p&amp;gt;</code><br><code>{{&html}}</code><kbd>⇒</kbd><code>&lt;p&gt;&lt;/p&gt;</code></td></tr>
+<tr><td width="250px"><code>{{objOrArray}}</code></td><td width="450px">Object is output as JSON<br><code>{{&obj}}</code><kbd>⇒</kbd><code>{"prop":true,"arr":[1,2,3]}</code></td></tr>
+<tr><td width="250px"><code>{{!comment}}</code></td><td width="450px">Comment</td></tr>
 </table>
 
 
 ### Pipe
 <table>
-<tr><td width="250px"><code>{{value + 1}}</code></td><td width="450px">Calling <code>+</code> with argument <code>1</code> on input <code>value</code></td></tr>
-<tr><td width="250px"><code>{{add 1}}</code></td><td width="450px">Calling <code>+</code> with argument <code>1</code> on current object or value</td></tr>
-<tr><td width="250px"><code>{{value + 1 / 2}}</code></td><td width="450px">Calling multiple pipes</td></tr>
-<tr><td width="250px"><code>{{value + [ 1 / 2 ]}}</code></td><td width="450px">Calling multiple pipes</td></tr>
+<tr><td width="250px"><code>{{value + 1}}</code></td><td width="450px">Call <code>+</code> with argument <code>1</code> on input <code>value</code></td></tr>
+<tr><td width="250px"><code>{{+ 1}}</code></td><td width="450px">Call pipe on current object or value in case has no name collision</td></tr>
+<tr><td width="250px"><code>{{value + 1 / 2}}</code></td><td width="450px">Chaining pipes (left-to-right evaluation)</td></tr>
+<tr><td width="250px"><code>{{value + [ 1 / 2 ]}}</code></td><td width="450px">Pipe as argument</td></tr>
+<tr><td width="250px"><code>{{arr map [ prop ]}}</code></td><td width="450px">Call pipe with function argument</td></tr>
+<tr><td width="250px"><code>{{[ arr where even ] length}}</code></td><td width="450px">Pipe as input</td></tr>
 </table>
 
 
