@@ -1,6 +1,6 @@
-## Topic
+## Topics
 
-1. [Template reference](Template-reference)
+1. **[Template reference](Template-reference)**
    - [Object path](Object-path)
    - [Global variables](Global-variables)
    - [Pipe](Pipe)
@@ -8,7 +8,8 @@
    - [Output control](Output-control)
    - [Template inclusion](Template-inclusion)
    - [Comment](Comment)
-1. [Function reference](Function-reference)
+
+1. **[Pipe reference](Pipe-reference)**
    - [Control functions](Control-functions)
    - [Variable functions](Variable-functions)
    - [Comparison functions](Comparison-functions)
@@ -17,7 +18,9 @@
    - [Math functions](Math-functions)
    - [String functions](String-functions)
    - [Formatting functions](Formatting-functions)
-1. [Writing custom function](Writing-custom-function)
+
+1. **[Writing custom function](Writing-custom-function)**
+   - [Static function](Static-function)
    - [Variadic function](Variadic-function)
    - [Wildcard function](Wildcard-function)
 
