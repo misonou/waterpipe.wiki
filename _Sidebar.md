@@ -1,3 +1,5 @@
+1. **[Using waterpipe](Using-waterpipe)**
+
 1. **[Template reference](Template-reference)**
    - [Object path](Object-path)
    - [Global variables](Global-variables)
