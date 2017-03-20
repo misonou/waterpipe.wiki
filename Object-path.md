@@ -1,41 +1,48 @@
-The basic construct consist of an object path in a double-braced expression.
+The basic construct consist of an object path in a double-braced expression <code>{{<kbd>path</kbd>}}</code> 
+where <kbd>path</kbd> is basically Javascript's dot notation (`.`) except that array indices are also accepted.
 
-```
-{{object_path}}
-```
-
-This is basically the same as Javascript's `.` or `[]` operator, except that it is short-circuited if at any step it evaluates to `undefined` or `null`.
-
-In addition, any part of the object path can be sub-evaluated by a preceding dollar sign (`$`).
+Consider the following input object:
 
 ```javascript
-Input:
-    [ "A", "B", "C", zero: 0, string: "foo", array: [1, 2, 3, 4] ]
-
-{{0}} -> "A"
-{{string}} -> "foo"
-{{string.0}} -> "f"
-{{string.length}} -> "3"
-{{array}} -> "[1,2,3,4]"
-{{array.0}} -> "1"
-{{array.$zero}} -> "1"
-{{array.$(array.0)}} -> "2"
-{{array.foo.bar}} -> ""
+{ zero: 0, string: "foo", array: [1, 2, 3, 4] }
 ```
 
-If the first segment of an object path does not appear as a key on the input object, it will be evaluated against the current globals, and then the ultimate globals (`waterpipe.globals`).
+The following object path will be interpolated as:
+
+<pre>
+{{string}} <kbd>&#x279c;</kbd> foo
+{{array}} <kbd>&#x279c;</kbd> [1,2,3,4]
+{{array.0}} <kbd>&#x279c;</kbd> 1
+{{array.length}} <kbd>&#x279c;</kbd> 4
+</pre>
+
+In addition, any parts of the object path can be itself evaluated by a preceding dollar sign (`$`).
+
+<pre>
+{{array.$zero}} <kbd>=</kbd> {{array.0}} <kbd>&#x279c;</kbd> 1
+{{array.$(array.0)}} <kbd>=</kbd> {{array.1}} <kbd>&#x279c;</kbd> 2
+</pre>
+
+### Nonexistent path
+
+When interpolating, it is short-circuited if at any step it evaluates to `undefined` or `null`.
+It is commonly equivalent to the `?.` operator by other languages or template engines:
+
+<pre>
+{{blah}} <kbd>&#x279c;</kbd>
+{{array.foo.bar}} <kbd>&#x279c;</kbd> 
+</pre>
+
+### Global variables
+
+Waterpipe supports declaring global variables. [See for more details](Global-variables).
 
 ```javascript
-waterpipe.globals:
-    { foo: "foo", baz: "baz", array: "array", inexist: "inexist" }
-
-Globals:
-    { foo: "bar" }
-
-Input:
-    { array: [] }
-
-{{foo}} -> "bar"
-{{baz}} -> "baz"
-{{array.inexist}} -> ""
+// the following returns the string "foobar"
+// even though `myGlobal` is not found on the input data object
+waterpipe('{{myGlobal}}', { /* no properties */ }, {
+    globals: {
+        myGlobal: 'foobar'
+    }
+});
 ```
