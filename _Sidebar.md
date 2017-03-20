@@ -21,3 +21,5 @@
    - [Static function](Static-function)
    - [Variadic function](Variadic-function)
    - [Wildcard function](Wildcard-function)
+
+1. **[Cheat sheet](Cheat-sheet)**
