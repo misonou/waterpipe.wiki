@@ -24,6 +24,9 @@
    - [Variadic function](Variadic-function)
    - [Wildcard function](Wildcard-function)
 
+1. **[Cheat sheet](Cheat-sheet)**
+
+
 ## Installation
 
 The library is a UMD-module that support browsers, AMD and Node.js.
