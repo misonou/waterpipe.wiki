@@ -3,7 +3,7 @@
 1. **[Template reference](Template-reference)**
    - [Object path](Object-path)
    - [Global variables](Global-variables)
-   - [Scope and precedence](Scope-and-precedence)
+   - [Scope and name visibility](Scope-and-name-visibility)
    - [Pipe](Pipe)
    - [Flow control](Flow-control)
    - [Output control](Output-control)
