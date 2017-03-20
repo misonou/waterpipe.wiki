@@ -9,6 +9,7 @@
    - [Template inclusion](Template-inclusion)
    - [Comment](Comment)
    - [Cheat sheet](Cheat-sheet)
+   - [Changes from 1.0](Changes-from-1.0)
 
 1. **[Pipe reference](Pipe-reference)**
    - [Control functions](Control-functions)
