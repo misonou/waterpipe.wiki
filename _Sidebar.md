@@ -6,6 +6,7 @@
    - [Output control](Output-control)
    - [Template inclusion](Template-inclusion)
    - [Comment](Comment)
+   - [Cheat sheet](Cheat-sheet)
 
 1. **[Pipe reference](Pipe-reference)**
    - [Control functions](Control-functions)
@@ -21,5 +22,3 @@
    - [Static function](Static-function)
    - [Variadic function](Variadic-function)
    - [Wildcard function](Wildcard-function)
-
-1. **[Cheat sheet](Cheat-sheet)**
