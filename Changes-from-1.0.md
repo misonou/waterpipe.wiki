@@ -1,8 +1,66 @@
-### New special variable
+## Argument evaluation and constant argument
 
-### Argument evaluation
+Previously arguments for pipe functions are by default constant values.
+To supply arguments from input data a dollar sign (`$`) has to be at the start
+to denote evaluation.
 
-### Pipe and constant as input
+In this version, notation of constant value is introduced with double quotes.
 
-### Object visibility
+<pre>
+{{one + one}} <kbd>&#x279c;</kbd> 2
+{{one + $one}} <kbd>&#x279c;</kbd> 2
+{{one + "one"}} <kbd>&#x279c;</kbd> 1one
+</pre>
+
+## Pipe and constant as input
+
+In previous version the first argument in a pipe (or the input) must be an object path,
+or function name when object path fails to resolve.
+
+This is changed in current version that a constant which is double-quoted,
+or a pipe which is surround by square brackets are also accepted for input.
+
+Thus the following are now valid:
+
+<pre>
+{{"constant" length}} <kbd>&#x279c;</kbd> 8
+{{[ 1 + 1 ] even}} <kbd>&#x279c;</kbd> true
+{{foreach "foo" | "bar"}}{{.}}{{/foreach}} <kbd>&#x279c;</kbd> foobar
+</pre>
+
+## Name visibility
+
+In previous version the first segment of an object path is tested against
+current object and globals only. 
+Now it is tested first the current object, than way up to the root input object before
+being tested on globals.
+
+In short for most obvious benefits you can get values of object outside iteration context.
+
+<pre>
+{{flag}} <kbd>&#x279c;</kbd> true
+{{foreach items}}
+     {{if flag}} <kbd>&#x279c;</kbd> true
+          {{.}}
+     {{/if}}
+{{/foreach}}
+</pre>
+
+## Scope
+
+Values outside iteration or function argument are also visible now through
+newly introduced special variables prefixed with `@`.
+
+Something that would previously need:
+
+<pre>
+{{let _tmp $.}}
+{{a any [ $. == $_tmp ]}}
+</pre>
+
+can be simplified to:
+
+<pre>
+{{a any [ == @1 ]}}
+</pre>
 
