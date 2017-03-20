@@ -41,7 +41,7 @@ Some of the features are not available in 1.x versions.
 ### Pipe
 <table>
 <tr><td width="250px"><code>{{value + 1}}</code></td><td width="450px">Call <code>+</code> with argument <code>1</code> on input <code>value</code></td></tr>
-<tr><td width="250px"><code>{{+ 1}}</code></td><td width="450px">Call pipe on current object or value in case has no name collision</td></tr>
+<tr><td width="250px"><code>{{+ 1}}</code></td><td width="450px">Call pipe on current object or value in absence of name collision</td></tr>
 <tr><td width="250px"><code>{{str substr 0 1 upper}}</code></td><td width="450px">Chaining pipe functions (left-to-right evaluation)</td></tr>
 </table>
 
@@ -49,6 +49,7 @@ Some of the features are not available in 1.x versions.
 <table>
 <tr><td width="250px"><code>{{[ value + 1 ] / 2}}</code></td><td width="450px">Pipe as input</td></tr>
 <tr><td width="250px"><code>{{"constant" length}}</code></td><td width="450px">Constant as input</td></tr>
+<tr><td width="250px"><code>{{$length length}}</code></td><td width="450px">Forced evaluation on input in case having name collision</td></tr>
 </table>
 
 ### Argument resolution
