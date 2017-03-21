@@ -5,15 +5,15 @@ It catches any unresolved pipe function names and returns a pipe function on the
 
 ```javascript
 waterpipe.pipes.__default__ = (function (previous) {
-	return function (name) {
-		if (name.charAt(0) === ':') {
-			return function (value) {
-				// do your stuff
-			};
-		}
-		// pass the name to previous wildcard pipe function
-		// as we only accept name with a colon at the beginning
-		return previous(name);
-	};
+    return function (name) {
+        if (name.charAt(0) === ':') {
+            return function (value) {
+                // do your stuff
+            };
+        }
+        // pass the name to previous wildcard pipe function
+        // as we only accept name with a colon at the beginning
+        return previous(name);
+    };
 }(waterpipe.pipes.__default__));
 ```
