@@ -1,52 +1,55 @@
-### Conditionals
+### `if` statement
 
-The `{{if pipe}}...{{elseif pipe}}...{{else}}` construct is available for branching logics.
+The <code>{{if <kbd>exp</kbd>}}</code> statement is available for branching logics.
 
-```javascript
-Input:
-    { value: 1, array: [3, 4, 5] }
+<pre>
+{{value}} <kbd>&#x279c;</kbd> 1
+{{array}} <kbd>&#x279c;</kbd> [1,2,3]
 
-{{if value odd}}
+{{if value odd}} <kbd>&#x279c;</kbd> true
     Value is odd.
-{{elseif array any [ odd ]}}
+{{elseif array any [ odd ]}} 
     Some numbers in the array is odd.
 {{else}}
     There is no odd numbers.
 {{/if}}
-```
+</pre>
 
-For complex logic, the logical pipe functions can be used. See [Control Functions](#control-functions).
+The `&&` and `||` pipe functions are available for compound logic.
+
+<pre>
+{{if value odd &amp;&amp; array all [ odd ]}} <kbd>&#x279c;</kbd> false
+    All numbers are odd.
+{{/if}}
+</pre>
 
 
-### Iterables
+### `foreach` statement
 
+All objects in JavaScript are iterable by the `foreach` statement.
 
-All objects in JavaScript is iterable by the ``{{foreach [pipe]}}`` construct.
+<pre>
+{{foreach obj}} <kbd>&#x279c;</kbd> {"foo":"a","bar":"b"}
+    {{.}} <kbd>&#x279c;</kbd> a <kbd>&#x279c;</kbd> b
+{{/foreach}}
+</pre>
 
-Object paths are evaluated against the current iterated object. The special object path `#` returns the current iterated key or index; `##` returns the current iterated index (regardless of array or object); and `#count` returns the total count.
+Special variables are available for information on the current iteration.
 
-```javascript
-Input:
-    { values: { foo: "a", bar: "b" }, array: [1, 2, 3] }
+Variable | Shorthand | Description
+- | - | -
+`{{#key}}` | `{{#}}` | Key of current iteration
+`{{#index}}` | `{{##}}` | Zero-based index of current iteration
+`{{#count}}` |  | Total iteration count
 
-{{foreach values}}
-    {{##}}. {{#}}={{.}}
-{{/foreach}}       -> "0. foo=a
-                       1. bar=b"
+> **Note:** Shorthand variable must be in evaluated mode (`$.`, `$_`, `&#` and `&##`) when placing for argument.
 
-{{foreach array}}
-    {{#}}={{.}}
-{{/foreach}}       -> "0=1
-                       1=2
-                       2=3"
+<pre>
+{{foreach obj}} <kbd>&#x279c;</kbd> {"foo":"a","bar":"b"}
+    {{##}}. {{#}}={{.}} <kbd>&#x279c;</kbd> 0. foo=a <kbd>&#x279c;</kbd> 1. bar=b
+{{/foreach}}
 
-{{foreach}}
-    {{#}}={{.}}
-{{/foreach}}       -> "values={"foo":"a","bar":"b"}
-                       array=[1,2,3]"
-
-{{foreach array where [ odd ]}}
-    {{#}} out of {{#count}}={{.}}
-{{/foreach}}       -> "0 out of 2=1
-                       1 out of 2=3"
-```
+{{foreach array}} <kbd>&#x279c;</kbd> [1,2]
+    {{##}}. {{#}}={{.}} <kbd>&#x279c;</kbd> 0. 0=1 <kbd>&#x279c;</kbd> 1. 1=2
+{{/foreach}}
+</pre>

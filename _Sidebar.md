@@ -1,6 +1,6 @@
 1. **[Using waterpipe](Using-waterpipe)**
 
-1. **[Template reference](Template-reference)**
+1. **Template reference**
    - [Object path](Object-path)
    - [Global variables](Global-variables)
    - [Scope and name visibility](Scope-and-name-visibility)
@@ -12,7 +12,7 @@
    - [Cheat sheet](Cheat-sheet)
    - [Changes from 1.0](Changes-from-1.0)
 
-1. **[Function reference](Function-reference)**
+1. **Function reference**
    - [Control functions](Control-functions)
    - [Variable functions](Variable-functions)
    - [Comparison functions](Comparison-functions)
@@ -22,7 +22,7 @@
    - [String functions](String-functions)
    - [Formatting functions](Formatting-functions)
 
-1. **[Writing custom function](Writing-custom-function)**
+1. **Writing custom function**
    - [Static function](Static-function)
    - [Variadic function](Variadic-function)
    - [Wildcard function](Wildcard-function)
