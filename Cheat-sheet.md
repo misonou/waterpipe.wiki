@@ -12,11 +12,11 @@ Some of the features are not available in 1.x versions.
 
 ### Special variable
 <table>
-<tr><td width="250px"><code>{{@0}}</code><br><code>{{.}}</code></td><td width="450px">Current object or value</td></tr>
+<tr><td width="250px"><code>{{@0}}</code> <code>{{.}}</code></td><td width="450px">Current object or value</td></tr>
 <tr><td width="250px"><code>{{@1}}</code> <code>{{@2}}</code>...</td><td width="450px">Object or value in outer scope</td></tr>
-<tr><td width="250px"><code>{{@root}}</code><br><code>{{_}}</code></td><td width="450px">Object or value passed to waterpipe</td></tr>
-<tr><td width="250px"><code>{{#key}}</code><br><code>{{#}}</code></td><td width="450px">Key of current iteration in <code>{{foreach}}</code></td></tr>
-<tr><td width="250px"><code>{{#index}}</code><br><code>{{##}}</code></td><td width="450px">Zero-based index of current iteration in <code>{{foreach}}</code></td></tr>
+<tr><td width="250px"><code>{{@root}}</code> <code>{{_}}</code></td><td width="450px">Object or value passed to waterpipe</td></tr>
+<tr><td width="250px"><code>{{#key}}</code> <code>{{#}}</code></td><td width="450px">Key of current iteration in <code>{{foreach}}</code></td></tr>
+<tr><td width="250px"><code>{{#index}}</code> <code>{{##}}</code></td><td width="450px">Zero-based index of current iteration in <code>{{foreach}}</code></td></tr>
 <tr><td width="250px"><code>{{#count}}</code></td><td width="450px">Total iteration count in <code>{{foreach}}</code></td></tr>
 </table>
 
@@ -110,9 +110,9 @@ Some of the features are not available in 1.x versions.
 		<code>?</code> <code>test</code>
 	</td>
 	<td width="450px">
-		<code>{{a or b}}</code><br>
-		<code>{{a choose yes no}}</code><br>
-		<code>{{? a yes no}}</code>
+		<code>{{falsy or default}}</code> <kbd>&#x279c;</kbd> <code>default</code><br>
+		<code>{{falsy choose yes no}}</code> <kbd>&#x279c;</kbd> <code>no</code><br>
+		<code>{{? falsy  yes no}}</code> <kbd>&#x279c;</kbd> <code>no</code>
 	</td>
 </tr>
 <tr>
