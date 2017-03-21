@@ -32,6 +32,11 @@ Thus the following are now valid:
 
 See more at [Pipe](Pipe).
 
+## Number take precedence to object path
+
+In previous version object path that looks like a number (e.g. `{{1}}`) at the start is evaluated as object path.
+However it is changed that it must be forced to evaluate (e.g. `{{$1}}`).
+
 ## Reset input after special pipe function
 
 Pipe after special pipe function `|`, `&&`, `||` and `[` are now reset.
