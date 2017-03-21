@@ -168,6 +168,7 @@ Some of the features are not available in 1.x versions.
 		<code>round</code><br>
 		<code>floor</code><br>
 		<code>ceil</code><br>
+		<code>abs</code><br>
 		<code>+</code> <code>plus</code><br>
 		<code>-</code> <code>minus</code><br>
 		<code>*</code> <code>multiply</code><br>
@@ -176,22 +177,24 @@ Some of the features are not available in 1.x versions.
 		<code>^</code> <code>pow</code>
 	</td>
 	<td width="450px">
-		<code>{{"10" max 1}}</code> <kbd>&#x279c;</kbd> <code>1</code><br>
-		<code>{{"10" min 100}}</code> <kbd>&#x279c;</kbd> <code>100</code><br>
-		<code>{{"3.14" round}}</code> <kbd>&#x279c;</kbd> <code>3</code><br>
-		<code>{{"3.14" floor}}</code> <kbd>&#x279c;</kbd> <code>3</code><br>
-		<code>{{"3.14" ceil}}</code> <kbd>&#x279c;</kbd> <code>4</code><br>
-		<code>{{"10" + 2}}</code> <kbd>&#x279c;</kbd> <code>12</code><br>
-		<code>{{"10" - 2}}</code> <kbd>&#x279c;</kbd> <code>8</code><br>
-		<code>{{"10" * 2}}</code> <kbd>&#x279c;</kbd> <code>20</code><br>
-		<code>{{"10" / 2}}</code> <kbd>&#x279c;</kbd> <code>5</code><br>
-		<code>{{"10" % 2}}</code> <kbd>&#x279c;</kbd> <code>0</code><br>
-		<code>{{"10" ^ 2}}</code> <kbd>&#x279c;</kbd> <code>100</code>
+		<code>{{10 max 1}}</code> <kbd>&#x279c;</kbd> <code>1</code><br>
+		<code>{{10 min 100}}</code> <kbd>&#x279c;</kbd> <code>100</code><br>
+		<code>{{3.14 round}}</code> <kbd>&#x279c;</kbd> <code>3</code><br>
+		<code>{{3.14 floor}}</code> <kbd>&#x279c;</kbd> <code>3</code><br>
+		<code>{{3.14 ceil}}</code> <kbd>&#x279c;</kbd> <code>4</code><br>
+		<code>{{-3.14 abs}}</code> <kbd>&#x279c;</kbd> <code>3.14</code><br>
+		<code>{{10 + 2}}</code> <kbd>&#x279c;</kbd> <code>12</code><br>
+		<code>{{10 - 2}}</code> <kbd>&#x279c;</kbd> <code>8</code><br>
+		<code>{{10 * 2}}</code> <kbd>&#x279c;</kbd> <code>20</code><br>
+		<code>{{10 / 2}}</code> <kbd>&#x279c;</kbd> <code>5</code><br>
+		<code>{{10 % 2}}</code> <kbd>&#x279c;</kbd> <code>0</code><br>
+		<code>{{10 ^ 2}}</code> <kbd>&#x279c;</kbd> <code>100</code>
 	</td>
 </tr>
 <tr>
 	<td width="150px" valign="top"><b>Iterable</b></td>
 	<td width="100px">
+		<code>..</code> <code>to</code><br>
 		<code>join</code><br>
 		<code>keys</code><br>
 		<code>map <kbd>fn</kbd></code><br>
@@ -207,6 +210,7 @@ Some of the features are not available in 1.x versions.
 		<code>sortby <kbd>fn</kbd></code>
 	</td>
 	<td width="450px">
+		<code>{{0 .. 3}}</code> <kbd>&#x279c;</kbd> <code>[0,1,2,3]</code><br>
 		<code>{{fib join ,}}</code> <kbd>&#x279c;</kbd> <code>1,1,2,3,5,8</code><br>
 		<code>{{fib keys}}</code> <kbd>&#x279c;</kbd> <code>[0,1,2,3,4,5]</code><br>
 		<code>{{fib map [ % 2 ]}}</code> <kbd>&#x279c;</kbd> <code>[0,0,1,0,0,1]</code><br>
