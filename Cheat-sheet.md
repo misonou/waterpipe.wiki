@@ -24,10 +24,10 @@ Some of the features are not available in 1.x versions.
 
 ### Statement
 <table>
-<tr><td width="250px"><code>{{if  <kbd>exp</kbd> }}{{/if}}</code><br><code>{{if not  <kbd>exp</kbd> }}{{/if}}</code></td><td width="450px">Logic branching<br>Support <code>{{elseif}}</code> <code>{{elseif not}}</code> and <code>{{else}}</code></td></tr>
-<tr><td width="250px"><code>{{foreach  <kbd>exp</kbd> }}{{/foreach}}</code></td><td width="450px">Iterate over an object or array</td></tr>
-<tr><td width="250px"><code>{{foreach}}{{/foreach}}</code></td><td width="450px">Iterate over the current object or array</td></tr>
-<tr><td width="250px"><code>{{!comment}}</code></td><td width="450px">Comment</td></tr>
+<tr><td width="250px"><code>{{if  <kbd>exp</kbd> }}</code><br><code>{{if not  <kbd>exp</kbd> }}</code></td><td width="450px">Logic branching<br>Support <code>{{elseif}}</code> <code>{{elseif not}}</code> and <code>{{else}}</code></td></tr>
+<tr><td width="250px"><code>{{foreach  <kbd>exp</kbd> }}</code></td><td width="450px">Iterate over an object or array</td></tr>
+<tr><td width="250px"><code>{{foreach}}</code></td><td width="450px">Iterate over the current object or array</td></tr>
+<tr><td width="250px"><code>{{!<kbd>comment</kbd>}}</code></td><td width="450px">Comment</td></tr>
 </table>
 
 
@@ -76,10 +76,10 @@ Some of the features are not available in 1.x versions.
 
 ### Built-in functions
 
-<table>
+<table width="700px">
 <tr>
-	<td width="150px" valign="top"><b>Comparison</b></td>
-	<td width="100px">
+	<td width="125px" valign="top"><i>Comparison</i></td>
+	<td width="150px">
 		<code>==</code> <code>equals</code><br>
 		<code>!=</code> <code>notequals</code><br>
 		<code>></code> <code>less</code><br>
@@ -90,7 +90,7 @@ Some of the features are not available in 1.x versions.
 		<code>contains</code><br>
 		<code>like</code>
 	</td>
-	<td width="450px">
+	<td width="425px">
 		<code>{{a == b}}</code> <kbd>&#x279c;</kbd> <code>true</code><br>
 		<code>{{a != b}}</code> <kbd>&#x279c;</kbd> <code>true</code><br>
 		<code>{{a > b}}</code> <kbd>&#x279c;</kbd> <code>true</code><br>
@@ -103,21 +103,21 @@ Some of the features are not available in 1.x versions.
 	</td>
 </tr>
 <tr>
-	<td width="150px" valign="top"><b>Condition</b></td>
-	<td width="100px">
+	<td width="125px" valign="top"><i>Condition</i></td>
+	<td width="150px">
 		<code>or</code><br>
 		<code>choose</code><br>
 		<code>?</code> <code>test</code>
 	</td>
-	<td width="450px">
+	<td width="425px">
 		<code>{{falsy or default}}</code> <kbd>&#x279c;</kbd> <code>default</code><br>
 		<code>{{falsy choose yes no}}</code> <kbd>&#x279c;</kbd> <code>no</code><br>
 		<code>{{? falsy  yes no}}</code> <kbd>&#x279c;</kbd> <code>no</code>
 	</td>
 </tr>
 <tr>
-	<td width="150px" valign="top"><b>String</b></td>
-	<td width="100px">
+	<td width="125px" valign="top"><i>String</i></td>
+	<td width="150px">
 		<code>concat</code><br>
 		<code>replace</code><br>	
 		<code>substr</code><br>
@@ -138,9 +138,9 @@ Some of the features are not available in 1.x versions.
 		<code>lower</code><br>	
 		<code>ucfirst</code>	
 	</td>
-	<td width="450px">
-		<code>{{"foo" concat "bar"}}</code> <kbd>&#x279c;</kbd> <code>foobar</code><br>
-		<code>{{"foo" replace "foo" "bar"}}</code> <kbd>&#x279c;</kbd> <code>bar</code><br>
+	<td width="425px">
+		<code>{{"foo" concat bar}}</code> <kbd>&#x279c;</kbd> <code>foobar</code><br>
+		<code>{{"foo" replace foo bar}}</code> <kbd>&#x279c;</kbd> <code>bar</code><br>
 		<code>{{"foo" substr 0 2}}</code> <kbd>&#x279c;</kbd> <code>fo</code><br>
 		<code>{{" foo " trim}}</code> <kbd>&#x279c;</kbd> <code>foo</code><br>
 		<code>{{" foo " trimstart}}</code> <kbd>&#x279c;</kbd> <code>foo </code><br>
@@ -161,8 +161,8 @@ Some of the features are not available in 1.x versions.
 	</td>
 </tr>
 <tr>
-	<td width="150px" valign="top"><b>Maths</b></td>
-	<td width="100px">
+	<td width="125px" valign="top"><i>Maths</i></td>
+	<td width="150px">
 		<code>max</code><br>
 		<code>min</code><br>
 		<code>round</code><br>
@@ -176,7 +176,7 @@ Some of the features are not available in 1.x versions.
 		<code>%</code> <code>mod</code><br>
 		<code>^</code> <code>pow</code>
 	</td>
-	<td width="450px">
+	<td width="425px">
 		<code>{{10 max 1}}</code> <kbd>&#x279c;</kbd> <code>1</code><br>
 		<code>{{10 min 100}}</code> <kbd>&#x279c;</kbd> <code>100</code><br>
 		<code>{{3.14 round}}</code> <kbd>&#x279c;</kbd> <code>3</code><br>
@@ -192,29 +192,28 @@ Some of the features are not available in 1.x versions.
 	</td>
 </tr>
 <tr>
-	<td width="150px" valign="top"><b>Iterable</b></td>
-	<td width="100px">
+	<td width="125px" valign="top"><i>Iterable</i></td>
+	<td width="150px">
 		<code>..</code> <code>to</code><br>
 		<code>join</code><br>
 		<code>keys</code><br>
-		<code>map <kbd>fn</kbd></code><br>
-		<code>reverse</code><br>
-		<code>where <kbd>fn</kbd></code><br>
-		<code>first <kbd>fn</kbd></code><br>
-		<code>any <kbd>fn</kbd></code><br>
-		<code>all <kbd>fn</kbd></code><br>
+		<code>map <kbd>keyOrFn</kbd></code><br>
+		<code>where <kbd>keyOrFn</kbd></code><br>
+		<code>first <kbd>keyOrFn</kbd></code><br>
+		<code>any <kbd>keyOrFn</kbd></code><br>
+		<code>all <kbd>keyOrFn</kbd></code><br>
 		<code>sum</code><br>
 		<code>slice</code><br>
 		<code>unique</code><br>
 		<code>sort</code><br>
-		<code>sortby <kbd>fn</kbd></code>
+		<code>sortby <kbd>keyOrFn</kbd></code>
+		<code>reverse</code><br>
 	</td>
-	<td width="450px">
+	<td width="425px">
 		<code>{{0 .. 3}}</code> <kbd>&#x279c;</kbd> <code>[0,1,2,3]</code><br>
 		<code>{{fib join ,}}</code> <kbd>&#x279c;</kbd> <code>1,1,2,3,5,8</code><br>
 		<code>{{fib keys}}</code> <kbd>&#x279c;</kbd> <code>[0,1,2,3,4,5]</code><br>
 		<code>{{fib map [ % 2 ]}}</code> <kbd>&#x279c;</kbd> <code>[0,0,1,0,0,1]</code><br>
-		<code>{{fib reverse}}</code> <kbd>&#x279c;</kbd> <code>[8,5,3,2,1,1]</code><br>
 		<code>{{fib where [ even ]}}</code> <kbd>&#x279c;</kbd> <code>[2,8]</code><br>
 		<code>{{fib first [ even ]}}</code> <kbd>&#x279c;</kbd> <code>2</code><br>
 		<code>{{fib any [ even ]}}</code> <kbd>&#x279c;</kbd> <code>true</code><br>
@@ -222,21 +221,22 @@ Some of the features are not available in 1.x versions.
 		<code>{{fib sum}}</code> <kbd>&#x279c;</kbd> <code>20</code><br>
 		<code>{{fib slice 0 2}}</code> <kbd>&#x279c;</kbd> <code>[1,1]</code><br>
 		<code>{{fib unique}}</code> <kbd>&#x279c;</kbd> <code>[1,2,3,5,8]</code><br>
-		<code>{{sort}}</code> <kbd>&#x279c;</kbd> <code>[1,1,2,3,5,8]</code><br>
-		<code>{{sortby [ % 2 ]}}</code> <kbd>&#x279c;</kbd> <code>[2,8,1,1,3,5]</code>
+		<code>{{fib sort}}</code> <kbd>&#x279c;</kbd> <code>[1,1,2,3,5,8]</code><br>
+		<code>{{fib sortby [ % 2 ]}}</code> <kbd>&#x279c;</kbd> <code>[2,8,1,1,3,5]</code><br>
+		<code>{{fib reverse}}</code> <kbd>&#x279c;</kbd> <code>[8,5,3,2,1,1]</code>
 	</td>
 </tr>
 <tr>
-	<td width="150px" valign="top"><b>Formatting</b></td>
-	<td width="100px">
+	<td width="125px" valign="top"><i>Formatting</i></td>
+	<td width="150px">
 		<code>:printf</code><br>
 		<code>:query</code><br>
 		<code>:date</code>
 	</td>
-	<td width="450px">
-		<code>{{"3.14" :printf %d}}</code> <kbd>&#x279c;</kbd> <code>3</code><br>
+	<td width="425px">
+		<code>{{3.14 :printf %d}}</code> <kbd>&#x279c;</kbd> <code>3</code><br>
 		<code>{{&amp;:query}}</code> <kbd>&#x279c;</kbd> <code>p1=value1&amp;p2=value2</code><br>
-		<code>{{"0" :date yyyy-MM-dd}}</code> <kbd>&#x279c;</kbd> <code>1970-01-01</code>
+		<code>{{0 :date yyyy-MM-dd}}</code> <kbd>&#x279c;</kbd> <code>1970-01-01</code>
 	</td>
 </tr>
 </table>
