@@ -58,7 +58,7 @@ Some of the features are not available in 1.x versions.
 <tr><td width="250px"><code>{{arr map [ prop ]}}</code></td><td width="450px">Pipe as function argument</td></tr>
 <tr><td width="250px"><code>{{== 1}}</code><br><code>{{== true}}</code></td><td width="450px">Numbers, booleans, <code>undefined</code> and <code>null</code> are always as is</td></tr>
 <tr><td width="250px"><code>{{== arg}}</code></td><td width="450px">Auto mode<br> <kbd>=</kbd> <code>{{== $arg}}</code> if <code>arg</code> exists<br> <kbd>=</kbd> <code>{{== "arg"}}</code> if <code>arg</code> does not exist</td></tr>
-<tr><td width="250px"><code>{{== $arg}}</code><br><code>{{+ $1}}</code></td><td width="450px">Forced evaluation</td></tr>
+<tr><td width="250px"><code>{{== $arg}}</code><br><code>{{== $1}}</code></td><td width="450px">Forced evaluation</td></tr>
 <tr><td width="250px"><code>{{== "arg"}}</code></td><td width="450px">Forced constant value</td></tr>
 <tr><td width="250px"><code>{{value1 == value2}}</code><br><code>{{object1 == value2}}</code><br><code>{{object1 == object2}}</code></td><td width="450px">Permitted evaluation in auto mode</td></tr>
 <tr><td width="250px"><code>{{value1 == object2}}</code></td><td width="450px">Fallback to forced constant value<br> <kbd>=</kbd> <code>{{value1 == "object2"}}</code></td></tr>
