@@ -147,14 +147,14 @@ Some of the features are not available in 1.x versions.
 		<code>{{" foo " trimend}}</code> <kbd>&#x279c;</kbd> <code> foo</code><br>
 		<code>{{"foo" padstart /}}</code> <kbd>&#x279c;</kbd> <code>/foo</code><br>
 		<code>{{"foo" padend /}}</code> <kbd>&#x279c;</kbd> <code>foo/</code><br>
-		<code>{{"/foo/" removestart}}</code> <kbd>&#x279c;</kbd> <code>foo/</code><br>
-		<code>{{"/foo/" removeend}}</code> <kbd>&#x279c;</kbd> <code>/foo</code><br>
+		<code>{{"/foo/" removestart /}}</code> <kbd>&#x279c;</kbd> <code>foo/</code><br>
+		<code>{{"/foo/" removeend /}}</code> <kbd>&#x279c;</kbd> <code>/foo</code><br>
 		<code>{{"a.b.c" cutbefore .}}</code> <kbd>&#x279c;</kbd> <code>a</code><br>
 		<code>{{"a.b.c" cutbeforelast .}}</code> <kbd>&#x279c;</kbd> <code>a.b</code><br>
 		<code>{{"a.b.c" cutafter .}}</code> <kbd>&#x279c;</kbd> <code>b.c</code><br>
 		<code>{{"a.b.c" cutafterlast .}}</code> <kbd>&#x279c;</kbd> <code>c</code><br>
 		<code>{{&amp;"a.b.c" split .}}</code> <kbd>&#x279c;</kbd> <code>["a","b","c"]</code><br>
-		<code>{{"foo" repeat 2}}</code> <kbd>&#x279c;</kbd> <code>foofoo</code><br>
+		<code>{{2 repeat "foo"}}</code> <kbd>&#x279c;</kbd> <code>foofoo</code><br>
 		<code>{{"foo" upper}}</code> <kbd>&#x279c;</kbd> <code>FOO</code><br>
 		<code>{{"FOO" lower}}</code> <kbd>&#x279c;</kbd> <code>foo</code><br>
 		<code>{{"foo" ucfirst}}</code> <kbd>&#x279c;</kbd> <code>Foo</code>
