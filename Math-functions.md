@@ -1,7 +1,7 @@
 
 #### `max`, `min`
 
-Clamp the input value at the given maximum or minimum value.
+Clamps the input value at the given maximum or minimum value.
 
 <pre>
 {{value}} <kbd>&#x279c;</kbd> 100
@@ -14,7 +14,7 @@ Clamp the input value at the given maximum or minimum value.
 
 #### `round`, `floor`, `ceil`
 
-Round the input value to the integer.
+Rounds the input value to the integer.
 
 <pre>
 {{value}} <kbd>&#x279c;</kbd> 10.4
@@ -26,7 +26,7 @@ Round the input value to the integer.
 
 #### `plus`(`+`), `minus`(`-`), `multiply`(`*`), `divide`(`/`), `mod`(`%`), `pow`(`^`)
 
-Perform basic arithmetic operations.
+Performs basic arithmetic operations.
 
 <pre>
 {{value}} <kbd>&#x279c;</kbd> 10
