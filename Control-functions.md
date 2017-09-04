@@ -7,9 +7,9 @@ Concatenates the piped value and the following evaluated values into an array. A
 {{value}} <kbd>&#x279c;</kbd> 1
 {{array}} <kbd>&#x279c;</kbd> [2,3,4]
 
-{{ value | value }} <kbd>&#x279c;</kbd> [1,1]
-{{ value | array}} <kbd>&#x279c;</kbd> [1,2,3,4]
-{{ value | undefined}} <kbd>&#x279c;</kbd> [1]
+{{value | value}} <kbd>&#x279c;</kbd> [1,1]
+{{value | array}} <kbd>&#x279c;</kbd> [1,2,3,4]
+{{value | undefined}} <kbd>&#x279c;</kbd> [1]
 </pre>
 
 #### `&&`, `||`
