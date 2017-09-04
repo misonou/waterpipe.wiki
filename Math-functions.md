@@ -1,36 +1,40 @@
 
 #### `max`, `min`
 
-```javascript
-Input:
-    { value: 100 }
+Clamp the input value at the given maximum or minimum value.
 
-{{value max 10}} -> "10"
-{{value max 1000}} -> "100"
-{{value min 10}} -> "100"
-{{value min 1000}} -> "1000"
-```
+<pre>
+{{value}} <kbd>&#x279c;</kbd> 100
+
+{{value max 10}} <kbd>&#x279c;</kbd> 10
+{{value max 1000}} <kbd>&#x279c;</kbd> 100
+{{value min 10}} <kbd>&#x279c;</kbd> 100
+{{value min 1000}} <kbd>&#x279c;</kbd> 1000
+</pre>
 
 #### `round`, `floor`, `ceil`
 
-```javascript
-Input:
-    { value: 10.4 }
+Round the input value to the integer.
 
-{{value round}} -> "10"
-{{value floor}} -> "10"
-{{value ceil}} -> "11"
-```
+<pre>
+{{value}} <kbd>&#x279c;</kbd> 10.4
 
-#### `plus`(`+`), `minus`(`-`), `multiply`(`*`), `divide`(`/`), `mod`(`%`)
+{{value round}} <kbd>&#x279c;</kbd> 10
+{{value floor}} <kbd>&#x279c;</kbd> 10
+{{value ceil}} <kbd>&#x279c;</kbd> 11
+</pre>
 
-```javascript
-Input:
-    { value: 1 }
+#### `plus`(`+`), `minus`(`-`), `multiply`(`*`), `divide`(`/`), `mod`(`%`), `pow`(`^`)
 
-{{value + 1}} -> "2"
-{{value - 1}} -> "0"
-{{value * 2}} -> "2"
-{{value / 2}} -> "0.5"
-{{value % 1}} -> "1"
-```
+Perform basic arithmetic operations.
+
+<pre>
+{{value}} <kbd>&#x279c;</kbd> 10
+
+{{value + 1}} <kbd>&#x279c;</kbd> 11
+{{value - 1}} <kbd>&#x279c;</kbd> 9
+{{value * 2}} <kbd>&#x279c;</kbd> 20
+{{value / 2}} <kbd>&#x279c;</kbd> 5
+{{value % 2}} <kbd>&#x279c;</kbd> 0
+{{value ^ 2}} <kbd>&#x279c;</kbd> 100
+</pre>

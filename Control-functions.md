@@ -1,14 +1,16 @@
 
 #### `|`
 
-When used in function arguments, concatenates the piped value and the following evaluated values into an array. Array elements are flatten down.
+Concatenates the piped value and the following evaluated values into an array. Array elements are flatten down. In addition, `undefined` and `null` elements are removed from the result array.
 
-```javascript
-Input:
-    { array: [1, 2, 3, 4] }
+<pre>
+{{value}} <kbd>&#x279c;</kbd> 1
+{{array}} <kbd>&#x279c;</kbd> [2,3,4]
 
-{{array map [ $. | + 1 ]}} -> "[[1,2],[2,3],[3,4],[4,5]]"
-```
+{{ value | value }} <kbd>&#x279c;</kbd> [1,1]
+{{ value | array}} <kbd>&#x279c;</kbd> [1,2,3,4]
+{{ value | undefined}} <kbd>&#x279c;</kbd> [1]
+</pre>
 
 #### `&&`, `||`
 
@@ -16,11 +18,10 @@ Performs short-circuited logical *AND* and *OR* operation. The two logical pipe 
 
 Nested logical operations can be done by function arguments.
 
-```javascript
-Input:
-    { value: 1, array: [3, 4, 5] }
+<pre>
+{{value}} <kbd>&#x279c;</kbd> 1
+{{array}} <kbd>&#x279c;</kbd> [2,3,4]
 
-{{value odd && $array length == 3}} -> "true"
-{{value odd && [ $array length == 0 || $array any [ odd ] ]}} -> "true"
-
-```
+{{value odd && array length == 3}} <kbd>&#x279c;</kbd> true
+{{value odd && [ array length == 0 || array any odd ]}} <kbd>&#x279c;</kbd> true
+</pre>
