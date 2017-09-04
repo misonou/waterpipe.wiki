@@ -27,3 +27,34 @@ will be automatically setup on `waterpipe.pipes`.
 The value is {{value}}.
 </script>
 ```
+
+## Single-valued template <kbd>v2.1</lbd>
+
+A template is considered single-valued if there is
+- only one evaluated output throughout execution; and
+- only consist of whitespace characters in non-evaluated output.
+
+If such case, including these templates as pipe functions, 
+the evaluated value can be used for conditional testing, iteration, or 
+chained to the next pipe function without being stringified.
+
+```javascript
+waterpipe.pipes.positive = '{{value > 0}}';
+waterpipe.pipes.addOneEach = '{{map [ + 1 ]}}';
+```
+
+<pre>
+{{value}} <kbd>&#x279c;</kbd> -1
+{{if value positive}}
+    positive
+{{else}}
+    negative <kbd>&#x279c;</kbd> negative
+{{/if}}
+
+{{arr}} <kbd>&#x279c;</kbd> [1,2,3]
+{{foreach arr addOneEach}}
+    {{.}} <kbd>&#x279c;</kbd> 2 <kbd>&#x279c;</kbd> 3 <kbd>&#x279c;</kbd> 4
+{{/foreach}}
+</pre>
+
+Prior to version 2.1, the first example outputs "positive" instead because `{{value positive}}` returns stringified `"false"` instead of boolean `false`; while in the second sample the loop would not print anything because `{{foreach}}` construct does not iterate on string values.

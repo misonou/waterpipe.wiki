@@ -37,7 +37,7 @@ All objects in JavaScript are iterable by the `foreach` statement.
 Special variables are available for information on the current iteration.
 
 Variable | Shorthand | Description
-- | - | -
+| - | - | - |
 `{{#key}}` | `{{#}}` | Key of current iteration
 `{{#index}}` | `{{##}}` | Zero-based index of current iteration
 `{{#count}}` |  | Total iteration count
