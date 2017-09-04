@@ -1,4 +1,4 @@
-#### `as` <kbd>string</kbd>
+#### `as`
 
 Stores the input to global variable with the given name, and outputs the value.
 
@@ -8,7 +8,7 @@ Stores the input to global variable with the given name, and outputs the value.
 {{tmpvar}} <kbd>&#x279c;</kbd> foo
 </pre>
 
-#### `let` <kbd>string</kbd> <kbd>value</kbd> [<kbd>string</kbd> <kbd>value</kbd> ...]
+#### `let`
 
 Defines global variable(s) with given names and values.
 In contrast to `as`, `let` does not return values to output.
@@ -19,8 +19,9 @@ In contrast to `as`, `let` does not return values to output.
 {{let tmpvar value}} 
 {{tmpvar}} <kbd>&#x279c;</kbd> foo
 
-{{let tmpvar [ value upper ] tmpvar2 [ value length ]}}
-{{tmpvar}} <kbd>&#x279c;</kbd> FOO
+{{let tmpvar1 [ value upper ] 
+      tmpvar2 [ value length ]}}
+{{tmpvar1}} <kbd>&#x279c;</kbd> FOO
 {{tmpvar2}} <kbd>&#x279c;</kbd> 3
 </pre>
 
