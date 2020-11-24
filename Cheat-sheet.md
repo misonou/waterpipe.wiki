@@ -5,13 +5,18 @@ Some of the features are not available in 1.x versions.
 <table>
 <tr><td width="250px"><code>{{prop}}</code></td><td width="450px">Property or global variable</td></tr>
 <tr><td width="250px"><code>{{obj.prop}}</code></td><td width="450px">Property of descendent object</td></tr>
-<tr><td width="250px"><code>{{arr.0}}</code></td><td width="450px">Array element</td></tr>
+<tr><td width="250px"><code>{{arr.0}}, {{arr.1}}, ...</code></td><td width="450px">First (and second ...) element in an array</td></tr>
+<tr><td width="250px"><code>{{arr.^0}}, {{arr.^1}}, ...</code></td><td width="450px"><kbd>v2.4</kbd> Last (and second last ...) element in an array</td></tr>
 <tr><td width="250px"><code>{{obj.$(name)}}</code></td><td width="450px">Evaluated property name</td></tr>
 </table>
 
 
 ### Special variable
 <table>
+<tr><td width="250px"><code>{{@random}}</code></td><td width="450px"><kbd>v2.4</kbd> A random number between 0 and 1</td></tr>
+<tr><td width="250px"><code>{{@now}}</code></td><td width="450px"><kbd>v2.4</kbd> Timestamp of current time</td></tr>
+<tr><td width="250px"><code>{{@today}}</code></td><td width="450px"><kbd>v2.4</kbd> Timestamp of today's date</td></tr>
+<tr><td width="250px"><code>{{@global}}</code></td><td width="450px">Global object passed to waterpipe</td></tr>
 <tr><td width="250px"><code>{{@0}}</code> <code>{{.}}</code></td><td width="450px">Current object or value</td></tr>
 <tr><td width="250px"><code>{{@1}}</code> <code>{{@2}}</code>...</td><td width="450px">Object or value in outer scope</td></tr>
 <tr><td width="250px"><code>{{@root}}</code> <code>{{_}}</code></td><td width="450px">Object or value passed to waterpipe</td></tr>
@@ -79,9 +84,13 @@ Some of the features are not available in 1.x versions.
 <table width="700px">
 <tr>
 	<td width="125px" valign="top"><i>Comparison</i></td>
-	<td width="150px">
+	<td width="175px">
 		<code>==</code> <code>equals</code><br>
 		<code>!=</code> <code>notequals</code><br>
+		<code>~=</code> <code>iequals</code><br>
+		<code>!~=</code> <code>inotequals</code><br>
+		<code>^=</code> <code>startswith</code><br>
+		<code>$=</code> <code>endswith</code><br>
 		<code>></code> <code>less</code><br>
 		<code>&lt;</code> <code>orless</code><br>
 		<code>>=</code> <code>more</code><br>
@@ -93,6 +102,10 @@ Some of the features are not available in 1.x versions.
 	<td width="425px">
 		<code>{{a == b}}</code> <kbd>&#x279c;</kbd> <code>true</code><br>
 		<code>{{a != b}}</code> <kbd>&#x279c;</kbd> <code>true</code><br>
+		<code>{{a ~= A}}</code> <kbd>&#x279c;</kbd> <code>true</code> <kbd>v2.1</kbd><br>
+		<code>{{a !~= A}}</code> <kbd>&#x279c;</kbd> <code>false</code> <kbd>v2.1</kbd><br>
+		<code>{{abc ^= a}}</code> <kbd>&#x279c;</kbd> <code>true</code> <kbd>v2.1</kbd><br>
+		<code>{{abc $= c}}</code> <kbd>&#x279c;</kbd> <code>true</code> <kbd>v2.1</kbd><br>
 		<code>{{a > b}}</code> <kbd>&#x279c;</kbd> <code>true</code><br>
 		<code>{{a &lt; b}}</code> <kbd>&#x279c;</kbd> <code>true</code><br>
 		<code>{{a >= b}}</code> <kbd>&#x279c;</kbd> <code>true</code><br>
@@ -104,21 +117,29 @@ Some of the features are not available in 1.x versions.
 </tr>
 <tr>
 	<td width="125px" valign="top"><i>Condition</i></td>
-	<td width="150px">
+	<td width="175px">
+		<code>!!</code><br>
+		<code>!</code> <code>not</code><br>
 		<code>or</code><br>
-		<code>choose</code><br>
-		<code>?</code> <code>test</code>
+		<code>??</code><br>
+		<code>?:</code> <code>choose</code><br>
+		<code>?</code> <code>test</code><br>
+		<code>in</code>
 	</td>
 	<td width="425px">
+		<code>{{[ !! 1 ]}}</code> <kbd>&#x279c;</kbd> <code>true</code><br>
+		<code>{{[ ! 1 ]}}</code> <kbd>&#x279c;</kbd> <code>false</code><br>
 		<code>{{falsy or default}}</code> <kbd>&#x279c;</kbd> <code>default</code><br>
-		<code>{{falsy choose yes no}}</code> <kbd>&#x279c;</kbd> <code>no</code><br>
-		<code>{{? falsy  yes no}}</code> <kbd>&#x279c;</kbd> <code>no</code>
+		<code>{{null ?? default}}</code> <kbd>&#x279c;</kbd> <code>default</code> <kbd>v2.2</kbd><br>
+		<code>{{falsy ?: yes no}}</code> <kbd>&#x279c;</kbd> <code>no</code><br>
+		<code>{{? falsy yes no}}</code> <kbd>&#x279c;</kbd> <code>no</code><br>
+		<code>{{"length" in [ 1 | 2 | 3 ]}}</code> <kbd>&#x279c;</kbd> <code>true</code> <kbd>v2.1</kbd>
 	</td>
 </tr>
 <tr>
 	<td width="125px" valign="top"><i>String</i></td>
-	<td width="150px">
-		<code>concat</code><br>
+	<td width="175px">
+		<code>&</code> <code>concat</code><br>
 		<code>replace</code><br>	
 		<code>substr</code><br>
 		<code>trim</code><br>
@@ -136,10 +157,12 @@ Some of the features are not available in 1.x versions.
 		<code>repeat</code><br>	
 		<code>upper</code><br>	
 		<code>lower</code><br>	
-		<code>ucfirst</code>	
+		<code>ucfirst</code><br>	
+		<code>lcfirst</code>	
+		<code>hyphenate</code>		
 	</td>
 	<td width="425px">
-		<code>{{"foo" concat bar}}</code> <kbd>&#x279c;</kbd> <code>foobar</code><br>
+		<code>{{"foo" & bar}}</code> <kbd>&#x279c;</kbd> <code>foobar</code> (alias in <kbd>v2.4</kbd>)<br>
 		<code>{{"foo" replace foo bar}}</code> <kbd>&#x279c;</kbd> <code>bar</code><br>
 		<code>{{"foo" substr 0 2}}</code> <kbd>&#x279c;</kbd> <code>fo</code><br>
 		<code>{{" foo " trim}}</code> <kbd>&#x279c;</kbd> <code>foo</code><br>
@@ -157,12 +180,14 @@ Some of the features are not available in 1.x versions.
 		<code>{{2 repeat "foo"}}</code> <kbd>&#x279c;</kbd> <code>foofoo</code><br>
 		<code>{{"foo" upper}}</code> <kbd>&#x279c;</kbd> <code>FOO</code><br>
 		<code>{{"FOO" lower}}</code> <kbd>&#x279c;</kbd> <code>foo</code><br>
-		<code>{{"foo" ucfirst}}</code> <kbd>&#x279c;</kbd> <code>Foo</code>
+		<code>{{"foo" ucfirst}}</code> <kbd>&#x279c;</kbd> <code>Foo</code><br>
+		<code>{{"FOO" lcfirst}}</code> <kbd>&#x279c;</kbd> <code>fOO</code> <kbd>v2.1</kbd><br>
+		<code>{{"FooBar" hyphenate}}</code> <kbd>&#x279c;</kbd> <code>foo-bar</code> <kbd>v2.1</kbd>
 	</td>
 </tr>
 <tr>
 	<td width="125px" valign="top"><i>Maths</i></td>
-	<td width="150px">
+	<td width="175px">
 		<code>max</code><br>
 		<code>min</code><br>
 		<code>round</code><br>
@@ -193,7 +218,7 @@ Some of the features are not available in 1.x versions.
 </tr>
 <tr>
 	<td width="125px" valign="top"><i>Iterable</i></td>
-	<td width="150px">
+	<td width="175px">
 		<code>..</code> <code>to</code><br>
 		<code>join</code><br>
 		<code>keys</code><br>
@@ -228,7 +253,7 @@ Some of the features are not available in 1.x versions.
 </tr>
 <tr>
 	<td width="125px" valign="top"><i>Formatting</i></td>
-	<td width="150px">
+	<td width="175px">
 		<code>:printf</code><br>
 		<code>:query</code><br>
 		<code>:date</code>
