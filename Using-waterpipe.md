@@ -8,19 +8,39 @@ For simplest case in HTML, include using `<script>` tags:
 <script type="text/javascript" src="waterpipe.js"></script>
 ```
 
-For Node.js, use `require()` and optionally `with` additional pipe functions:
+For Node.js, use `require()`:
 
 ```javascript
 var waterpipe = require('waterpipe');
 ```
 
-## Usage
+For ES module, use `import`:
 
 ```javascript
-waterpipe('The value is {{value}}.', { value: 1 }); // The value is 1.
+import waterpipe from 'waterpipe';
+```
+
+## Usage
+
+### String interpolation
+
+Returns string with every expression inside `{{ }}` get interpolated:
+
+```javascript
+waterpipe('The value is {{value}}.', { value: 1 }); // returns the string "The value is 1."
+```
+
+### Evaluation
+
+Returns values evaluated from the given expression:
+
+```javascript
+waterpipe.eval('value + 1', { value: 1 }); // returns the number 2
 ```
 
 ### Options
+
+An additional object with the following options can be passed as the 3rd argument.
 
 #### `globals`
 
@@ -41,5 +61,8 @@ This option is only effective if the indent option is present and not equal to `
 
 #### `noEncode`
 
-Suppress encoding reserved HTML characters, including `'`, `"`, `&`, `<` and `>`.
-Useful for templated text that contains no HTML and could be escaped later on.
+Special HTML characters are **not** encoded, including `'`, `"`, `&`, `<` and `>`, while whitespaces between text, expressions and flow control tags are collapsed. Default is `false`. See [Output control](Output-control).
+
+#### `html`
+
+Special HTML characters are encoded, including `'`, `"`, `&`, `<` and `>`, while whitespaces between text, expressions and flow control tags are collapsed. Default is `true`. When set to `false`, `noEncode` is automatically set to `true`. See [Output control](Output-control).
