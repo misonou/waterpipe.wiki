@@ -1,4 +1,4 @@
-## HTML templates
+## HTML mode
 
 By default, reserved characters from evaluated outputs are encoded, while the static content in the template are parsed as valid HTML with whitespaces being collapsed. For example,
 
@@ -46,7 +46,7 @@ will produce:
 
 
 
-## Verbatim template
+## Verbatim mode
 
 When template content has to be treated as-is without being parsed and HTML, set `html` options to `false`.
 
@@ -95,9 +95,9 @@ will produce:
 ```html
 Items:
 
- - 1
- - 2
- - 3
+  - 1
+  - 2
+  - 3
 ```
 
 Noted that line 2 and 4 in the template are stripped.
