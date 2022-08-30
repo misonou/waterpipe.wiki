@@ -53,3 +53,11 @@ Variable | Shorthand | Description
     {{##}}. {{#}}={{.}} <kbd>&#x279c;</kbd> 0. 0=1 <kbd>&#x279c;</kbd> 1. 1=2
 {{/foreach}}
 </pre>
+
+Foreach control will push a new scope, so any object paths are resolved based on iterated object:
+
+<pre>
+{{foreach array}} <kbd>&#x279c;</kbd> [{"a":2},{"a":3}]
+    {{a}} <kbd>&#x279c;</kbd> 2 <kbd>&#x279c;</kbd> 3
+{{/foreach}}
+</pre>
