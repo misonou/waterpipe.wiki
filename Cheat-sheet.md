@@ -121,19 +121,19 @@ Some of the features are not available in 1.x versions.
 		<code>!!</code><br>
 		<code>!</code> <code>not</code><br>
 		<code>or</code><br>
-		<code>??</code><br>
+		<code>??</code> <kbd>v2.2</kbd><br>
 		<code>?:</code> <code>choose</code><br>
 		<code>?</code> <code>test</code><br>
-		<code>in</code>
+		<code>in</code> <kbd>v2.1</kbd>
 	</td>
 	<td width="425px">
 		<code>{{[ !! 1 ]}}</code> <kbd>&#x279c;</kbd> <code>true</code><br>
 		<code>{{[ ! 1 ]}}</code> <kbd>&#x279c;</kbd> <code>false</code><br>
 		<code>{{falsy or default}}</code> <kbd>&#x279c;</kbd> <code>default</code><br>
-		<code>{{null ?? default}}</code> <kbd>&#x279c;</kbd> <code>default</code> <kbd>v2.2</kbd><br>
+		<code>{{null ?? default}}</code> <kbd>&#x279c;</kbd> <code>default</code><br>
 		<code>{{falsy ?: yes no}}</code> <kbd>&#x279c;</kbd> <code>no</code><br>
 		<code>{{? falsy yes no}}</code> <kbd>&#x279c;</kbd> <code>no</code><br>
-		<code>{{"length" in [ 1 | 2 | 3 ]}}</code> <kbd>&#x279c;</kbd> <code>true</code> <kbd>v2.1</kbd>
+		<code>{{"length" in [ 1 | 2 | 3 ]}}</code> <kbd>&#x279c;</kbd> <code>true</code>
 	</td>
 </tr>
 <tr>
@@ -158,8 +158,8 @@ Some of the features are not available in 1.x versions.
 		<code>upper</code><br>	
 		<code>lower</code><br>	
 		<code>ucfirst</code><br>	
-		<code>lcfirst</code>	
-		<code>hyphenate</code>		
+		<code>lcfirst</code> <kbd>v2.1</kbd><br>
+		<code>hyphenate</code> <kbd>v2.1</kbd>	
 	</td>
 	<td width="425px">
 		<code>{{"foo" & bar}}</code> <kbd>&#x279c;</kbd> <code>foobar</code> (alias in <kbd>v2.4</kbd>)<br>
@@ -181,8 +181,8 @@ Some of the features are not available in 1.x versions.
 		<code>{{"foo" upper}}</code> <kbd>&#x279c;</kbd> <code>FOO</code><br>
 		<code>{{"FOO" lower}}</code> <kbd>&#x279c;</kbd> <code>foo</code><br>
 		<code>{{"foo" ucfirst}}</code> <kbd>&#x279c;</kbd> <code>Foo</code><br>
-		<code>{{"FOO" lcfirst}}</code> <kbd>&#x279c;</kbd> <code>fOO</code> <kbd>v2.1</kbd><br>
-		<code>{{"FooBar" hyphenate}}</code> <kbd>&#x279c;</kbd> <code>foo-bar</code> <kbd>v2.1</kbd>
+		<code>{{"FOO" lcfirst}}</code> <kbd>&#x279c;</kbd> <code>fOO</code><br>
+		<code>{{"FooBar" hyphenate}}</code> <kbd>&#x279c;</kbd> <code>foo-bar</code>
 	</td>
 </tr>
 <tr>
@@ -222,17 +222,19 @@ Some of the features are not available in 1.x versions.
 		<code>..</code> <code>to</code><br>
 		<code>join</code><br>
 		<code>keys</code><br>
-		<code>map <kbd>keyOrFn</kbd></code><br>
-		<code>where <kbd>keyOrFn</kbd></code><br>
-		<code>first <kbd>keyOrFn</kbd></code><br>
-		<code>any <kbd>keyOrFn</kbd></code><br>
-		<code>all <kbd>keyOrFn</kbd></code><br>
+		<code>map</code><br>
+		<code>where</code><br>
+		<code>first</code><br>
+		<code>any</code><br>
+		<code>all</code><br>
 		<code>sum</code><br>
 		<code>slice</code><br>
 		<code>unique</code><br>
 		<code>sort</code><br>
-		<code>sortby <kbd>keyOrFn</kbd></code>
-		<code>reverse</code><br>
+		<code>sortby</code><br>
+		<code>rsort</code> <kbd>v2.6</kbd><br>
+		<code>rsortby</code> <kbd>v2.6</kbd><br>
+		<code>reverse</code>
 	</td>
 	<td width="425px">
 		<code>{{0 .. 3}}</code> <kbd>&#x279c;</kbd> <code>[0,1,2,3]</code><br>
@@ -248,6 +250,8 @@ Some of the features are not available in 1.x versions.
 		<code>{{fib unique}}</code> <kbd>&#x279c;</kbd> <code>[1,2,3,5,8]</code><br>
 		<code>{{fib sort}}</code> <kbd>&#x279c;</kbd> <code>[1,1,2,3,5,8]</code><br>
 		<code>{{fib sortby [ % 2 ]}}</code> <kbd>&#x279c;</kbd> <code>[2,8,1,1,3,5]</code><br>
+		<code>{{fib rsort}}</code> <kbd>&#x279c;</kbd> <code>[8,5,3,2,1,1]</code><br>
+		<code>{{fib rsortby [ % 2 ]}}</code> <kbd>&#x279c;</kbd> <code>[8,2,5,3,1,1]</code><br>
 		<code>{{fib reverse}}</code> <kbd>&#x279c;</kbd> <code>[8,5,3,2,1,1]</code>
 	</td>
 </tr>
@@ -262,6 +266,26 @@ Some of the features are not available in 1.x versions.
 		<code>{{3.14 :printf %d}}</code> <kbd>&#x279c;</kbd> <code>3</code><br>
 		<code>{{&amp;:query}}</code> <kbd>&#x279c;</kbd> <code>p1=value1&amp;p2=value2</code><br>
 		<code>{{0 :date yyyy-MM-dd}}</code> <kbd>&#x279c;</kbd> <code>1970-01-01</code>
+	</td>
+</tr>
+<tr>
+	<td width="125px" valign="top"><i>Date</i></td>
+	<td width="175px">
+		<code>asdate</code> <kbd>v2.6</kbd><br>
+                <code>addtime</code> <kbd>v2.6</kbd>
+	</td>
+	<td width="425px">
+		<code>{{"2019-01-01" asdate + 0}}</code> <kbd>&#x279c;</kbd> <code>1546300800000</code><br>
+		<code>{{"2019-01-01" addtime 1M}}</code> <kbd>&#x279c;</kbd> <code>2019-02-01</code>
+	</td>
+</tr>
+<tr>
+	<td width="125px" valign="top"><i>Template</i></td>
+	<td width="175px">
+		<code>|&gt;</code> <code>eval</code> <kbd>v2.8</kbd>
+	</td>
+	<td width="425px">
+		<code>{{"foo" |&gt; template}}</code> <kbd>&#x279c;</kbd> <code>Value is foo</code>
 	</td>
 </tr>
 </table>
