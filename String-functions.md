@@ -16,14 +16,12 @@ Replaces the matched substring.
 
 If a regular expression and a pipe is supplied as its arguments, the pipe will have access to the following: `0` the matched substring, `1`...`n` matched substrings of parenthesized sub-patterns in order, `index` the position of the matched substring, and `input` of the input string.
 
-> **Note:** Any escape character (`\`) in regular expression needs to be escaped itself. For example a valid regular expression `/\w/g` needs to be written as `/\\w/g`.
-
 ```javascript
 Input:
     { string: "foo/bar/baz" }
 
 {{string replace / -}} -> "foo-bar/baz"
-{{string replace /(\\w)(\\w*)/g [ $0 upper concat $1 ]}} -> "Foo/Bar/Baz"
+{{string replace /(\w)(\w*)/g [ $0 upper concat $1 ]}} -> "Foo/Bar/Baz"
 ```
 #### `substr`
 
