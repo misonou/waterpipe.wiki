@@ -58,3 +58,17 @@ waterpipe.pipes.addOneEach = '{{map [ + 1 ]}}';
 </pre>
 
 Prior to version 2.1, the first example outputs "positive" instead because `{{value positive}}` returns stringified `"false"` instead of boolean `false`; while in the second sample the loop would not print anything because `{{foreach}}` construct does not iterate on string values.
+
+## Evaluate template in data
+
+Since version 2.8, it is possible to evaluate template stored in data object using the `eval` pipe function.
+
+For example given the following data:
+
+```json
+{ value: 1, template: "The value is {{.}}." }
+```
+
+<pre>
+{{value |> template}} <kbd>&#x279c;</kbd> The value is 1.
+</pre>
