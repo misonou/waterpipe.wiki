@@ -65,7 +65,7 @@ Since version 2.8, it is possible to evaluate template stored in data object usi
 
 For example given the following data:
 
-```json
+```javascript
 { value: 1, template: "The value is {{.}}." }
 ```
 
