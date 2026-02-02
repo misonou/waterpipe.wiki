@@ -1,4 +1,8 @@
-For quick reference for writing template you may refer to the [cheat sheet](Cheat-sheet).
+***
+
+Documentation has been moved to https://misonou.pages.dev/waterpipe
+
+***
 
 ## Topics
 
